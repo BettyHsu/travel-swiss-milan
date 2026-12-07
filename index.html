@@ -1,1277 +1,2482 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 義瑞冬季鐵道慢旅｜完整景點導覽與手機行動指南</title>
-  <style>
-    :root {
-      --bg-main: #0f1218;
-      --bg-card: #161b24;
-      --bg-elevated: #1d2430;
-      --bg-spot: #222a38;
-      --text-primary: #ece7de;
-      --text-secondary: #b6b0a5;
-      --text-muted: #848078;
-      --border-subtle: rgba(236, 231, 222, 0.12);
-
-      /* 多色系文藝線條與標籤色 */
-      --accent-gold: #d4a359;     /* 鐵路與核心亮點 */
-      --accent-rose: #e07a7a;     /* 治安與夜間安全提醒 */
-      --accent-sage: #7fb39b;     /* 在地平價美食 */
-      --accent-sky: #7aa6d8;      /* 天氣備案 */
-      --accent-plum: #b58fd6;     /* 滑雪程度與裝備調整 */
-      --accent-amber: #e2b86b;    /* 景點導覽 */
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background-color: var(--bg-main);
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(212, 163, 89, 0.08), transparent 40%),
-        radial-gradient(circle at 85% 25%, rgba(127, 179, 155, 0.07), transparent 45%),
-        radial-gradient(circle at 50% 90%, rgba(122, 166, 216, 0.07), transparent 45%);
-      color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif;
-      line-height: 1.7;
-      padding: 20px 14px 56px;
-    }
-
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
-    /* 頁首文藝標題區 */
-    .hero {
-      background: linear-gradient(145deg, rgba(28, 35, 48, 0.95), rgba(18, 22, 30, 0.95));
-      border: 1px solid var(--border-subtle);
-      border-top: 3px solid var(--accent-gold);
-      border-radius: 18px;
-      padding: 24px 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
-    }
-
-    .hero-tag {
-      display: inline-block;
-      font-size: 12px;
-      letter-spacing: 0.12em;
-      color: var(--accent-gold);
-      border: 1px solid rgba(212, 163, 89, 0.35);
-      border-radius: 999px;
-      padding: 3px 12px;
-      margin-bottom: 10px;
-    }
-
-    .hero h1 {
-      font-size: 24px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      margin-bottom: 8px;
-      color: #f6f2ea;
-    }
-
-    .hero p {
-      font-size: 14px;
-      color: var(--text-secondary);
-    }
-
-    .meta-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .pill {
-      font-size: 12px;
-      padding: 5px 10px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-    }
-
-    /* 快速導覽列 */
-    .quick-nav {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 20px;
-      scrollbar-width: none;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(15, 18, 24, 0.88);
-      backdrop-filter: blur(10px);
-      padding-top: 8px;
-    }
-
-    .quick-nav::-webkit-scrollbar {
-      display: none;
-    }
-
-    .quick-nav a {
-      flex: 0 0 auto;
-      text-decoration: none;
-      font-size: 13px;
-      color: var(--text-primary);
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 7px 12px;
-      transition: all 0.2s ease;
-    }
-
-    .quick-nav a:hover {
-      border-color: var(--accent-gold);
-      color: var(--accent-gold);
-    }
-
-    /* 總則卡片 */
-    .guide-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-left: 4px solid var(--accent-plum);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 22px;
-    }
-
-    .guide-box h2 {
-      font-size: 17px;
-      color: var(--accent-plum);
-      margin-bottom: 10px;
-      letter-spacing: 0.03em;
-    }
-
-    .guide-box ul {
-      padding-left: 18px;
-      font-size: 14px;
-      color: var(--text-secondary);
-    }
-
-    .guide-box li {
-      margin-bottom: 8px;
-    }
-
-    /* 每日行程卡片 */
-    .day-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 20px 18px;
-      margin-bottom: 22px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
-    }
-
-    .day-header {
-      border-bottom: 1px dashed rgba(236, 231, 222, 0.16);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-    }
-
-    .day-date {
-      font-size: 12px;
-      color: var(--accent-gold);
-      letter-spacing: 0.08em;
-      font-weight: 600;
-    }
-
-    .day-title {
-      font-size: 19px;
-      font-weight: 600;
-      color: #f7f3eb;
-      margin-top: 2px;
-    }
-
-    .day-sub {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      margin-top: 6px;
-    }
-
-    /* 景點導覽卡片群組 */
-    .spots-section {
-      margin-top: 14px;
-    }
-
-    .spots-heading {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--accent-amber);
-      letter-spacing: 0.05em;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .spot-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    @media (min-width: 640px) {
-      .spot-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-      .spot-card.full-span {
-        grid-column: 1 / -1;
-      }
-    }
-
-    .spot-card {
-      background: var(--bg-spot);
-      border: 1px solid rgba(236, 231, 222, 0.1);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .spot-card:hover {
-      border-color: rgba(212, 163, 89, 0.45);
-    }
-
-    .spot-img-wrap {
-      position: relative;
-      width: 100%;
-      height: 175px;
-      background: linear-gradient(135deg, #242d3d, #181e29);
-      overflow: hidden;
-    }
-
-    .spot-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-
-    .spot-card:hover .spot-img-wrap img {
-      transform: scale(1.03);
-    }
-
-    .spot-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(15, 18, 24, 0.78);
-      backdrop-filter: blur(6px);
-      color: var(--accent-gold);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid rgba(212, 163, 89, 0.35);
-    }
-
-    .spot-body {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      justify-content: space-between;
-    }
-
-    .spot-title {
-      font-size: 15.5px;
-      font-weight: 600;
-      color: #f6f2ea;
-      margin-bottom: 4px;
-    }
-
-    .spot-en {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .spot-desc {
-      font-size: 13.3px;
-      color: var(--text-secondary);
-      line-height: 1.65;
-      margin-bottom: 12px;
-    }
-
-    .spot-tip {
-      font-size: 12.2px;
-      color: #cbbba0;
-      background: rgba(212, 163, 89, 0.08);
-      border-left: 2.5px solid var(--accent-gold);
-      padding: 6px 9px;
-      border-radius: 6px;
-      margin-bottom: 12px;
-    }
-
-    .map-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-      padding: 8px 12px;
-      border-radius: 10px;
-      background: rgba(122, 166, 216, 0.14);
-      border: 1px solid rgba(122, 166, 216, 0.35);
-      color: #b4d4fa;
-      font-size: 12.8px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-
-    .map-btn:hover {
-      background: rgba(122, 166, 216, 0.26);
-      color: #ffffff;
-    }
-
-    /* 資訊區塊 */
-    .section-block {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--bg-elevated);
-      font-size: 14px;
-    }
-
-    .sec-rail { border-left: 3.5px solid var(--accent-gold); }
-    .sec-rail .sec-label { color: var(--accent-gold); }
-
-    .sec-food { border-left: 3.5px solid var(--accent-sage); }
-    .sec-food .sec-label { color: var(--accent-sage); }
-
-    .sec-weather { border-left: 3.5px solid var(--accent-sky); }
-    .sec-weather .sec-label { color: var(--accent-sky); }
-
-    .sec-safety { border-left: 3.5px solid var(--accent-rose); }
-    .sec-safety .sec-label { color: var(--accent-rose); }
-
-    .sec-ski { border-left: 3.5px solid var(--accent-plum); }
-    .sec-ski .sec-label { color: var(--accent-plum); }
-
-    .sec-label {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    .section-block p,
-    .section-block li {
-      color: var(--text-secondary);
-      font-size: 13.8px;
-    }
-
-    .section-block ol,
-    .section-block ul {
-      padding-left: 18px;
-    }
-
-    .section-block li {
-      margin-bottom: 6px;
-    }
-
-    code {
-      background: rgba(255, 255, 255, 0.08);
-      padding: 1px 6px;
-      border-radius: 5px;
-      font-size: 12.5px;
-      color: #f1dec0;
-    }
-
-    /* 表格樣式（手機可橫向捲動） */
-    .table-wrap {
-      overflow-x: auto;
-      margin-top: 24px;
-      border-radius: 16px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-card);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 580px;
-      font-size: 13px;
-    }
-
-    th {
-      background: #1f2735;
-      color: var(--accent-gold);
-      text-align: left;
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border-subtle);
-      font-weight: 600;
-    }
-
-    td {
-      padding: 11px 14px;
-      border-bottom: 1px solid rgba(236, 231, 222, 0.07);
-      color: var(--text-secondary);
-      vertical-align: top;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    a {
-      color: #9ec5f8;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    a:hover {
-      color: #c8defc;
-    }
-
-    .footer-note {
-      margin-top: 24px;
-      text-align: center;
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header class="hero">
-      <div class="hero-tag">2027 WINTER RAIL JOURNAL · ITALY & SWITZERLAND</div>
-      <h1>義瑞冬季鐵道慢旅｜完整景點導覽與手機指南</h1>
-      <p>2027/02/11（四）～ 2027/02/19（五）｜2 位成人｜全程以鐵路為主、收錄每日景點深度介紹、實景照片與 Google Maps 導航。</p>
-      <div class="meta-pills">
-        <span class="pill">🚄 鐵路為主（不搭一般公車）</span>
-        <span class="pill">📍 內建 Google Maps 一鍵導航</span>
-        <span class="pill">🎿 滑雪：瑞士藍／輕紅線</span>
-        <span class="pill">🛡️ 白天防扒・義大利傍晚早歸</span>
-      </div>
-    </header>
-
-    <nav class="quick-nav" aria-label="每日行程快速跳轉">
-      <a href="#rules">購票總則</a>
-      <a href="#d0211">2/11 貝爾加莫</a>
-      <a href="#d0212">2/12 維羅納</a>
-      <a href="#d0213">2/13 聖莫里茲</a>
-      <a href="#d0214">2/14 策馬特</a>
-      <a href="#d0215">2/15 雙峰觀光</a>
-      <a href="#d0216">2/16 滑雪日</a>
-      <a href="#d0217">2/17 米蘭運河</a>
-      <a href="#d0218">2/18 米蘭市區</a>
-      <a href="#d0219">2/19 返台</a>
-      <a href="#links">實用連結</a>
-    </nav>
-
-    <section id="rules" class="guide-box">
-      <h2>🎟️ 購票、進站與滑雪／治安總原則</h2>
-      <ul>
-        <li><strong>義大利區間車（無閘門）</strong>：可於 <a href="https://www.trenord.it/" target="_blank" rel="noopener">Trenord</a> 或 <a href="https://www.trenitalia.com/" target="_blank" rel="noopener">Trenitalia</a> 購票。看月台（Binario）直接上車；App 電子票須於乘車前點擊 <strong>Check-in</strong>，紙本票須在月台打票機打卡。</li>
-        <li><strong>瑞士國鐵與登山列車（無閘門）</strong>：2/13、2/14 已備妥 Saver Day Pass；其餘瑞士段可於 <a href="https://www.sbb.ch/en" target="_blank" rel="noopener">SBB 官網</a> 或 SBB App 購買 <strong>Half-Fare（半價票）</strong>，查票時出示 SBB App 車票 QR Code 與半價卡憑證。</li>
-        <li><strong>滑雪程度調整</strong>：日本綠～紅線程度在策馬特適合以<strong>藍線（如 Sunnegga 5、6 號藍線）與平緩藍線</strong>為主，Wolli Park 暖身 30–60 分鐘即可，不硬衝陡峭紅線或午後狀況較硬的下山回村雪道。</li>
-        <li><strong>治安與夜晚作息</strong>：義大利重防扒（包包放胸前、地鐵關門前留意物品）；<strong>義大利行程建議傍晚早歸</strong>，米蘭中央車站周邊與運河區避免晚間逗留。</li>
-      </ul>
-    </section>
-
-    <!-- DAY 1: 2027/02/11 -->
-    <article id="d0211" class="day-card">
-      <div class="day-header">
-        <div class="day-date">2027/02/11（四）</div>
-        <div class="day-title">抵達米蘭 ➔ 貝爾加莫（Bergamo）慢活暖身</div>
-        <div class="day-sub">核心亮點：搭百年纜車上「上城區（Città Alta）」散步 + 威尼斯城牆眺望 + 下城區拱廊閒逛。</div>
-      </div>
-
-      <div class="spots-section">
-        <div class="spots-heading">📍 當日景點深度導覽與地圖</div>
-        <div class="spot-grid">
-          <div class="spot-card">
-            <div class="spot-img-wrap">
-              <span class="spot-badge">百年交通體驗</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Funicolare_di_Bergamo_Alta_-_2014.jpg/800px-Funicolare_di_Bergamo_Alta_-_2014.jpg" alt="貝爾加莫上城百年纜車" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="spot-body">
-              <div>
-                <h3 class="spot-title">貝爾加莫上城百年纜車</h3>
-                <span class="spot-en">Funicolare di Bergamo Alta</span>
-                <p class="spot-desc">自 1887 年營運至今的歷史登山纜車，短短幾分鐘內穿越厚實的古石城牆，將旅人從現代化的下城區（Città Bassa）送往保存完好的中世紀山頂古城。</p>
-                <div class="spot-tip">💡 站於車廂最前排或最後排車窗，可俯瞰下城街景緩緩退後。</div>
-              </div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Funicolare+di+Bergamo+Alta+Viale+Vittorio+Emanuele+II" target="_blank" rel="noopener">📍 開啟 Google Maps（下城纜車站）</a>
-            </div>
-          </div>
-
-          <div class="spot-card">
-            <div class="spot-img-wrap">
-              <span class="spot-badge">中世紀古城心臟</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Bergamo_-_Piazza_Vecchia_01.jpg/800px-Bergamo_-_Piazza_Vecchia_01.jpg" alt="貝爾加莫舊廣場" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="spot-body">
-              <div>
-                <h3 class="spot-title">上城區 &amp; 舊廣場</h3>
-                <span class="spot-en">Città Alta &amp; Piazza Vecchia</span>
-                <p class="spot-desc">被法國文豪斯湯達爾讚譽為「地球上最美的地方」。石板巷弄兩旁林立文藝復興與威尼斯共和國時期建築，廣場中央的孔塔里尼噴泉與市政鐘樓（Campanone）優雅和諧，一旁的聖母大教堂內部壁畫與木雕極為華麗。</p>
-                <div class="spot-tip">💡 沿主街 Via Gombito 漫步至 Piazza Vecchia 僅約 5 分鐘。</div>
-              </div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Piazza+Vecchia+Bergamo" target="_blank" rel="noopener">📍 開啟 Google Maps（舊廣場）</a>
-            </div>
-          </div>
-
-          <div class="spot-card">
-            <div class="spot-img-wrap">
-              <span class="spot-badge">世界文化遺產</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Bergamo_Citt%C3%A0_Alta_Mura_Veneziane.jpg/800px-Bergamo_Citt%C3%A0_Alta_Mura_Veneziane.jpg" alt="威尼斯城牆" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="spot-body">
-              <div>
-                <h3 class="spot-title">威尼斯城牆</h3>
-                <span class="spot-en">Mura Veneziane</span>
-                <p class="spot-desc">16 世紀由威尼斯共和國興建、全長逾 6 公里的防禦城牆，於 2017 年列入 UNESCO 世界遺產。沿城牆步道散步可俯瞰倫巴底平原，天氣晴朗時甚至能遠眺米蘭天際線。</p>
-                <div class="spot-tip">💡 黃昏前從聖賈科莫門（Porta San Giacomo）遠眺夕陽最為迷人。</div>
-              </div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Porta+San+Giacomo+Bergamo" target="_blank" rel="noopener">📍 開啟 Google Maps（聖賈科莫門）</a>
-            </div>
-          </div>
-
-          <div class="spot-card">
-            <div class="spot-img-wrap">
-              <span class="spot-badge">下城優雅拱廊</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Bergamo_-_Sentierone.jpg/800px-Bergamo_-_Sentierone.jpg" alt="森蒂埃羅內大道" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="spot-body">
-              <div>
-                <h3 class="spot-title">下城區 &amp; 森蒂埃羅內大道</h3>
-                <span class="spot-en">Città Bassa &amp; Il Sentierone</span>
-                <p class="spot-desc">相較於上城的古樸，下城區擁有 19 世紀新古典主義的寬闊林蔭大道與石柱拱廊，聚集精品店、百年咖啡館與劇院，是當地人傍晚散步社交的悠閒生活圈。</p>
-                <div class="spot-tip">💡 距離飯店僅約 5–8 分鐘步程，適合作為調整時差的輕鬆散步區。</div>
-              </div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Sentierone+Bergamo" target="_blank" rel="noopener">📍 開啟 Google Maps（下城拱廊大道）</a>
-            </div>
-          </div>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>2027 義瑞冬季鐵道慢旅＋曼谷延伸｜完整景點導覽與手機行動指南</title>
+        <style>
+            :root {
+                --bg-main: #0f1218;
+                --bg-card: #161b24;
+                --bg-elevated: #1d2430;
+                --bg-spot: #222a38;
+                --text-primary: #ece7de;
+                --text-secondary: #b6b0a5;
+                --text-muted: #848078;
+                --border-subtle: rgba(236, 231, 222, 0.12);
+
+                /* 多色系文藝線條與標籤色 */
+                --accent-gold: #d4a359; /* 鐵路與核心亮點 */
+                --accent-rose: #e07a7a; /* 治安與夜間安全提醒 */
+                --accent-sage: #7fb39b; /* 在地平價美食 */
+                --accent-sky: #7aa6d8; /* 天氣備案 */
+                --accent-plum: #b58fd6; /* 滑雪程度與裝備調整 */
+                --accent-amber: #e2b86b; /* 景點導覽 */
+                --accent-teal: #6cc4b8; /* 航班與機場提醒 */
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                background-color: var(--bg-main);
+                background-image:
+                    radial-gradient(circle at 15% 10%, rgba(212, 163, 89, 0.08), transparent 40%),
+                    radial-gradient(circle at 85% 25%, rgba(127, 179, 155, 0.07), transparent 45%),
+                    radial-gradient(circle at 50% 90%, rgba(122, 166, 216, 0.07), transparent 45%);
+                color: var(--text-primary);
+                font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', 'Segoe UI', sans-serif;
+                line-height: 1.7;
+                padding: 20px 14px 56px;
+            }
+
+            .container {
+                max-width: 780px;
+                margin: 0 auto;
+            }
+
+            /* 頁首文藝標題區 */
+            .hero {
+                background: linear-gradient(145deg, rgba(28, 35, 48, 0.95), rgba(18, 22, 30, 0.95));
+                border: 1px solid var(--border-subtle);
+                border-top: 3px solid var(--accent-gold);
+                border-radius: 18px;
+                padding: 24px 20px;
+                margin-bottom: 20px;
+                box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+            }
+
+            .hero-tag {
+                display: inline-block;
+                font-size: 12px;
+                letter-spacing: 0.12em;
+                color: var(--accent-gold);
+                border: 1px solid rgba(212, 163, 89, 0.35);
+                border-radius: 999px;
+                padding: 3px 12px;
+                margin-bottom: 10px;
+            }
+
+            .hero h1 {
+                font-size: 23px;
+                font-weight: 600;
+                letter-spacing: 0.04em;
+                margin-bottom: 8px;
+                color: #f6f2ea;
+            }
+
+            .hero p {
+                font-size: 14px;
+                color: var(--text-secondary);
+            }
+
+            .meta-pills {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                margin-top: 14px;
+            }
+
+            .pill {
+                font-size: 12px;
+                padding: 5px 10px;
+                border-radius: 10px;
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid var(--border-subtle);
+                color: var(--text-secondary);
+            }
+
+            /* 快速導覽列 */
+            .quick-nav {
+                display: flex;
+                gap: 8px;
+                overflow-x: auto;
+                padding-bottom: 8px;
+                margin-bottom: 20px;
+                scrollbar-width: none;
+                position: sticky;
+                top: 0;
+                z-index: 20;
+                background: rgba(15, 18, 24, 0.88);
+                backdrop-filter: blur(10px);
+                padding-top: 8px;
+            }
+
+            .quick-nav::-webkit-scrollbar {
+                display: none;
+            }
+
+            .quick-nav a {
+                flex: 0 0 auto;
+                text-decoration: none;
+                font-size: 13px;
+                color: var(--text-primary);
+                background: var(--bg-card);
+                border: 1px solid var(--border-subtle);
+                border-radius: 12px;
+                padding: 7px 12px;
+                transition: all 0.2s ease;
+            }
+
+            .quick-nav a:hover {
+                border-color: var(--accent-gold);
+                color: var(--accent-gold);
+            }
+
+            /* 航班資訊專區 */
+            .flight-box {
+                background: var(--bg-card);
+                border: 1px solid var(--border-subtle);
+                border-left: 4px solid var(--accent-teal);
+                border-radius: 16px;
+                padding: 18px;
+                margin-bottom: 20px;
+                box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+            }
+
+            .flight-box h2 {
+                font-size: 17px;
+                color: var(--accent-teal);
+                margin-bottom: 12px;
+                letter-spacing: 0.03em;
+            }
+
+            .flight-list {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 10px;
+                margin-bottom: 12px;
+            }
+
+            .flight-item {
+                background: var(--bg-elevated);
+                border: 1px solid rgba(236, 231, 222, 0.08);
+                border-radius: 12px;
+                padding: 12px 14px;
+                font-size: 13.5px;
+            }
+
+            .flight-top {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                gap: 6px;
+                margin-bottom: 4px;
+            }
+
+            .flight-code {
+                font-weight: 700;
+                color: #f6f2ea;
+                font-size: 14.5px;
+            }
+
+            .flight-date-tag {
+                font-size: 12px;
+                color: var(--accent-teal);
+                background: rgba(108, 196, 184, 0.12);
+                border: 1px solid rgba(108, 196, 184, 0.3);
+                padding: 1px 8px;
+                border-radius: 999px;
+            }
+
+            .flight-route {
+                color: var(--accent-gold);
+                font-weight: 600;
+                font-size: 13.5px;
+                margin-bottom: 4px;
+            }
+
+            .flight-meta {
+                color: var(--text-secondary);
+                font-size: 13px;
+            }
+
+            .flight-tips {
+                background: rgba(108, 196, 184, 0.07);
+                border-left: 3px solid var(--accent-teal);
+                border-radius: 10px;
+                padding: 11px 14px;
+                font-size: 13.2px;
+                color: var(--text-secondary);
+            }
+
+            .flight-tips strong {
+                color: var(--accent-teal);
+            }
+
+            .flight-tips ul {
+                padding-left: 18px;
+                margin-top: 4px;
+            }
+
+            .flight-tips li {
+                margin-bottom: 5px;
+            }
+
+            /* 總則卡片 */
+            .guide-box {
+                background: var(--bg-card);
+                border: 1px solid var(--border-subtle);
+                border-left: 4px solid var(--accent-plum);
+                border-radius: 16px;
+                padding: 18px;
+                margin-bottom: 22px;
+            }
+
+            .guide-box h2 {
+                font-size: 17px;
+                color: var(--accent-plum);
+                margin-bottom: 10px;
+                letter-spacing: 0.03em;
+            }
+
+            .guide-box ul {
+                padding-left: 18px;
+                font-size: 14px;
+                color: var(--text-secondary);
+            }
+
+            .guide-box li {
+                margin-bottom: 8px;
+            }
+
+            /* 每日行程卡片 */
+            .day-card {
+                background: var(--bg-card);
+                border: 1px solid var(--border-subtle);
+                border-radius: 18px;
+                padding: 20px 18px;
+                margin-bottom: 22px;
+                box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+            }
+
+            .day-header {
+                border-bottom: 1px dashed rgba(236, 231, 222, 0.16);
+                padding-bottom: 12px;
+                margin-bottom: 14px;
+            }
+
+            .day-date {
+                font-size: 12px;
+                color: var(--accent-gold);
+                letter-spacing: 0.08em;
+                font-weight: 600;
+            }
+
+            .day-title {
+                font-size: 19px;
+                font-weight: 600;
+                color: #f7f3eb;
+                margin-top: 2px;
+            }
+
+            .day-sub {
+                font-size: 13.5px;
+                color: var(--text-secondary);
+                margin-top: 6px;
+            }
+
+            /* 景點導覽卡片群組 */
+            .spots-section {
+                margin-top: 14px;
+            }
+
+            .spots-heading {
+                font-size: 14px;
+                font-weight: 700;
+                color: var(--accent-amber);
+                letter-spacing: 0.05em;
+                margin-bottom: 10px;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .spot-grid {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            @media (min-width: 640px) {
+                .spot-grid {
+                    grid-template-columns: 1fr 1fr;
+                }
+                .spot-card.full-span {
+                    grid-column: 1 / -1;
+                }
+            }
+
+            .spot-card {
+                background: var(--bg-spot);
+                border: 1px solid rgba(236, 231, 222, 0.1);
+                border-radius: 14px;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+                transition:
+                    transform 0.2s ease,
+                    border-color 0.2s ease;
+            }
+
+            .spot-card:hover {
+                border-color: rgba(212, 163, 89, 0.45);
+            }
+
+            .spot-img-wrap {
+                position: relative;
+                width: 100%;
+                height: 175px;
+                background: linear-gradient(135deg, #242d3d, #181e29);
+                overflow: hidden;
+            }
+
+            .spot-img-wrap img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+                transition: transform 0.35s ease;
+            }
+
+            .spot-card:hover .spot-img-wrap img {
+                transform: scale(1.03);
+            }
+
+            .spot-badge {
+                position: absolute;
+                top: 10px;
+                left: 10px;
+                background: rgba(15, 18, 24, 0.78);
+                backdrop-filter: blur(6px);
+                color: var(--accent-gold);
+                font-size: 11px;
+                font-weight: 600;
+                padding: 3px 9px;
+                border-radius: 999px;
+                border: 1px solid rgba(212, 163, 89, 0.35);
+            }
+
+            .spot-body {
+                padding: 14px;
+                display: flex;
+                flex-direction: column;
+                flex: 1;
+                justify-content: space-between;
+            }
+
+            .spot-title {
+                font-size: 15.5px;
+                font-weight: 600;
+                color: #f6f2ea;
+                margin-bottom: 4px;
+            }
+
+            .spot-en {
+                font-size: 12px;
+                color: var(--text-muted);
+                margin-bottom: 8px;
+                display: block;
+            }
+
+            .spot-desc {
+                font-size: 13.3px;
+                color: var(--text-secondary);
+                line-height: 1.65;
+                margin-bottom: 12px;
+            }
+
+            .spot-tip {
+                font-size: 12.2px;
+                color: #cbbba0;
+                background: rgba(212, 163, 89, 0.08);
+                border-left: 2.5px solid var(--accent-gold);
+                padding: 6px 9px;
+                border-radius: 6px;
+                margin-bottom: 12px;
+            }
+
+            .map-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 6px;
+                width: 100%;
+                padding: 8px 12px;
+                border-radius: 10px;
+                background: rgba(122, 166, 216, 0.14);
+                border: 1px solid rgba(122, 166, 216, 0.35);
+                color: #b4d4fa;
+                font-size: 12.8px;
+                font-weight: 600;
+                text-decoration: none;
+                transition: all 0.2s ease;
+            }
+
+            .map-btn:hover {
+                background: rgba(122, 166, 216, 0.26);
+                color: #ffffff;
+            }
+
+            /* 資訊區塊 */
+            .section-block {
+                margin-top: 12px;
+                padding: 12px 14px;
+                border-radius: 12px;
+                background: var(--bg-elevated);
+                font-size: 14px;
+            }
+
+            .sec-rail {
+                border-left: 3.5px solid var(--accent-gold);
+            }
+            .sec-rail .sec-label {
+                color: var(--accent-gold);
+            }
+
+            .sec-food {
+                border-left: 3.5px solid var(--accent-sage);
+            }
+            .sec-food .sec-label {
+                color: var(--accent-sage);
+            }
+
+            .sec-weather {
+                border-left: 3.5px solid var(--accent-sky);
+            }
+            .sec-weather .sec-label {
+                color: var(--accent-sky);
+            }
+
+            .sec-safety {
+                border-left: 3.5px solid var(--accent-rose);
+            }
+            .sec-safety .sec-label {
+                color: var(--accent-rose);
+            }
+
+            .sec-ski {
+                border-left: 3.5px solid var(--accent-plum);
+            }
+            .sec-ski .sec-label {
+                color: var(--accent-plum);
+            }
+
+            .sec-label {
+                font-size: 13px;
+                font-weight: 700;
+                letter-spacing: 0.05em;
+                margin-bottom: 6px;
+                display: block;
+            }
+
+            .section-block p,
+            .section-block li {
+                color: var(--text-secondary);
+                font-size: 13.8px;
+            }
+
+            .section-block ol,
+            .section-block ul {
+                padding-left: 18px;
+            }
+
+            .section-block li {
+                margin-bottom: 6px;
+            }
+
+            .transport-sub {
+                margin-top: 8px;
+                padding: 10px 12px;
+                border-radius: 10px;
+                background: rgba(15, 18, 24, 0.45);
+                border: 1px solid rgba(236, 231, 222, 0.08);
+            }
+
+            .transport-sub-title {
+                font-weight: 700;
+                color: #f3eadb;
+                font-size: 13.5px;
+                margin-bottom: 4px;
+                display: block;
+            }
+
+            code {
+                background: rgba(255, 255, 255, 0.08);
+                padding: 1px 6px;
+                border-radius: 5px;
+                font-size: 12.5px;
+                color: #f1dec0;
+            }
+
+            /* 表格樣式（手機可橫向捲動） */
+            .table-wrap {
+                overflow-x: auto;
+                margin-top: 24px;
+                border-radius: 16px;
+                border: 1px solid var(--border-subtle);
+                background: var(--bg-card);
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                min-width: 580px;
+                font-size: 13px;
+            }
+
+            th {
+                background: #1f2735;
+                color: var(--accent-gold);
+                text-align: left;
+                padding: 12px 14px;
+                border-bottom: 1px solid var(--border-subtle);
+                font-weight: 600;
+            }
+
+            td {
+                padding: 11px 14px;
+                border-bottom: 1px solid rgba(236, 231, 222, 0.07);
+                color: var(--text-secondary);
+                vertical-align: top;
+            }
+
+            tr:last-child td {
+                border-bottom: none;
+            }
+
+            a {
+                color: #9ec5f8;
+                text-decoration: underline;
+                text-underline-offset: 3px;
+            }
+
+            a:hover {
+                color: #c8defc;
+            }
+
+            .footer-note {
+                margin-top: 24px;
+                text-align: center;
+                font-size: 12.5px;
+                color: var(--text-muted);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <header class="hero">
+                <div class="hero-tag">2027 WINTER RAIL &amp; CITY JOURNAL · ITALY, SWITZERLAND &amp; BANGKOK</div>
+                <h1>義瑞冬季鐵道慢旅＋曼谷延伸｜完整景點導覽與手機指南</h1>
+                <p>
+                    2027/02/10（三）～ 2027/02/22（一）｜2 位成人｜義瑞以鐵路為主、曼谷入住 Noursabah Boutique Bed
+                    Bangkok，整合航班時刻、MXP 雙交通方案、景點導覽與地圖。
+                </p>
+                <div class="meta-pills">
+                    <span class="pill">✈️ 航班：BR095 / BR096 + BR075 / BR206</span>
+                    <span class="pill">🚄 義瑞鐵路為主 · 曼谷 BTS/機捷</span>
+                    <span class="pill">📍 內建 Google Maps 一鍵導航</span>
+                    <span class="pill">🛡️ 白天防扒・義大利傍晚早歸</span>
+                </div>
+            </header>
+
+            <nav class="quick-nav" aria-label="每日行程快速跳轉">
+                <a href="#flights">航班資訊</a>
+                <a href="#rules">購票總則</a>
+                <a href="#d0210">2/10 台北出發</a>
+                <a href="#d0211">2/11 貝爾加莫</a>
+                <a href="#d0212">2/12 維羅納</a>
+                <a href="#d0213">2/13 聖莫里茲</a>
+                <a href="#d0214">2/14 策馬特</a>
+                <a href="#d0215">2/15 雙峰觀光</a>
+                <a href="#d0216">2/16 滑雪日</a>
+                <a href="#d0217">2/17 米蘭運河</a>
+                <a href="#d0218">2/18 米蘭市區</a>
+                <a href="#d0219">2/19 返台轉曼谷</a>
+                <a href="#d0220">2/20 曼谷舊城</a>
+                <a href="#d0221">2/21 曼谷慢旅</a>
+                <a href="#d0222">2/22 曼谷返台</a>
+                <a href="#links">實用連結</a>
+            </nav>
+
+            <!-- 航班資訊專區 -->
+            <section id="flights" class="flight-box">
+                <h2>✈️ 航班資訊與機場報到小提醒（皆為當地時間）</h2>
+                <div class="flight-list">
+                    <div class="flight-item">
+                        <div class="flight-top">
+                            <span class="flight-code">BR095 · 長榮航空</span>
+                            <span class="flight-date-tag">2027/02/10（三）出發</span>
+                        </div>
+                        <div class="flight-route">台北桃園（TPE）➔ 米蘭馬爾彭薩（MXP）</div>
+                        <div class="flight-meta">
+                            起飛：<strong>23:10（TPE 第二航廈 T2）</strong> ｜ 抵達：<strong
+                                >次日（2/11）06:50（MXP 當地時間，航廈依當日指示）</strong
+                            >
+                        </div>
+                    </div>
+
+                    <div class="flight-item">
+                        <div class="flight-top">
+                            <span class="flight-code">BR096 · 長榮航空（回程第一段）</span>
+                            <span class="flight-date-tag">2027/02/19（五）起飛</span>
+                        </div>
+                        <div class="flight-route">米蘭馬爾彭薩（MXP）➔ 台北桃園（TPE）</div>
+                        <div class="flight-meta">
+                            起飛：<strong>11:00（MXP 當地時間）</strong> ｜ 抵達：<strong
+                                >次日（2/20）約 06:10（TPE 第二航廈 T2 當地時間）</strong
+                            >
+                        </div>
+                    </div>
+
+                    <div class="flight-item">
+                        <div class="flight-top">
+                            <span class="flight-code">BR075 · 長榮航空（台北轉機銜接曼谷）</span>
+                            <span class="flight-date-tag">2027/02/20（六）接續</span>
+                        </div>
+                        <div class="flight-route">台北桃園（TPE）➔ 曼谷蘇凡納布米（BKK）</div>
+                        <div class="flight-meta">
+                            起飛：<strong>07:40（TPE 第二航廈 T2 當地時間）</strong> ｜ 抵達：<strong
+                                >10:45（BKK 當地時間）</strong
+                            >
+                        </div>
+                    </div>
+
+                    <div class="flight-item">
+                        <div class="flight-top">
+                            <span class="flight-code">BR206 · 長榮航空</span>
+                            <span class="flight-date-tag">2027/02/22（一）返台</span>
+                        </div>
+                        <div class="flight-route">曼谷蘇凡納布米（BKK）➔ 台北桃園（TPE）</div>
+                        <div class="flight-meta">
+                            起飛：<strong>02:15（BKK 當地時間）</strong> ｜ 抵達：<strong
+                                >06:50（TPE 第二航廈 T2 當地時間）</strong
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flight-tips">
+                    <strong>⏰ 機場到場與轉機小提醒</strong>
+                    <ul>
+                        <li>
+                            <strong>2/10 台北出發（BR095 23:10 TPE T2）</strong>：長程航班建議
+                            <strong>20:10 左右抵達桃園機場第二航廈</strong>（起飛前約 3
+                            小時），預留托運行李、退稅/外幣兌換與通關時間。
+                        </li>
+                        <li>
+                            <strong>2/19 米蘭返台（BR096 11:00 MXP）</strong>：已依回程預留 3 小時需求推算，<strong
+                                >建議最晚 08:00 前抵達 MXP 機場</strong
+                            >（若需辦理海關退稅蓋章，建議 <strong>07:30 左右抵達</strong>）。
+                        </li>
+                        <li>
+                            <strong>2/19–2/20 台北轉機前往曼谷（BR096 ➔ BR075）</strong>：BR096 抵達 TPE T2 約
+                            06:10，BR075 於 07:40 起飛，轉機銜接時間較緊湊。若行李直掛曼谷，下機後依
+                            <code>Connecting Flights</code> 指標快速前往 T2 轉機安檢與登機門（通常 07:00–07:10
+                            開始登機）；出發前請再次核對機票聯程與航空公司最新時刻公告。
+                        </li>
+                        <li>
+                            <strong>2/22 曼谷返台（BR206 02:15 BKK）</strong>：為凌晨航班，建議
+                            <strong>2/21 23:00 左右抵達素萬那普機場（BKK）</strong>（起飛前約 3
+                            小時），留足辦理退稅、托運與安檢時間。
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="rules" class="guide-box">
+                <h2>🎟️ 購票、進站與滑雪／治安總原則</h2>
+                <ul>
+                    <li>
+                        <strong>義大利區間車（無閘門）</strong>：可於
+                        <a href="https://www.trenord.it/" target="_blank" rel="noopener">Trenord</a> 或
+                        <a href="https://www.trenitalia.com/" target="_blank" rel="noopener">Trenitalia</a>
+                        購票。看月台（Binario）直接上車；App 電子票須於乘車前點擊
+                        <strong>Check-in</strong>，紙本票須在月台打票機打卡。
+                    </li>
+                    <li>
+                        <strong>瑞士國鐵與登山列車（無閘門）</strong>：2/13、2/14 已備妥 Saver Day Pass；其餘瑞士段可於
+                        <a href="https://www.sbb.ch/en" target="_blank" rel="noopener">SBB 官網</a> 或 SBB App 購買
+                        <strong>Half-Fare（半價票）</strong>，查票時出示 SBB App 車票 QR Code 與半價卡憑證。
+                    </li>
+                    <li>
+                        <strong>滑雪程度調整</strong>：日本綠～紅線程度在策馬特適合以<strong
+                            >藍線（如 Sunnegga 5、6 號藍線）與平緩藍線</strong
+                        >為主，Wolli Park 暖身 30–60 分鐘即可，不硬衝陡峭紅線或午後狀況較硬的下山回村雪道。
+                    </li>
+                    <li>
+                        <strong>治安與夜晚作息</strong
+                        >：義大利重防扒（包包放胸前、地鐵關門前留意物品）；<strong>義大利行程建議傍晚早歸</strong>，米蘭中央車站周邊與運河區避免晚間逗留。
+                    </li>
+                </ul>
+            </section>
+
+            <!-- DAY 0: 2027/02/10 -->
+            <article id="d0210" class="day-card">
+                <div class="day-header">
+                    <div class="day-date">2027/02/10（三）</div>
+                    <div class="day-title">啟程日：台北桃園機場 ➔ 搭機前往米蘭</div>
+                    <div class="day-sub">
+                        晚間搭機出發前往義大利，於機上休息調適作息，準備隔日清晨抵達米蘭展開鐵道慢旅。
+                    </div>
+                </div>
+
+                <div class="section-block sec-rail">
+                    <span class="sec-label">✈️ 航班與出發動線</span>
+                    <ol>
+                        <li>
+                            搭乘 <strong>長榮航空 BR095</strong>，於 <strong>23:10</strong> 自
+                            <strong>桃園國際機場第二航廈（TPE T2）</strong> 起飛（當地時間）。
+                        </li>
+                        <li>
+                            建議
+                            <strong>20:10 前抵達 TPE 第二航廈</strong>
+                            辦理報到、托運行李與安檢，登機門請以現場看板為準。
+                        </li>
+                        <li>
+                            跨夜飛行約 13 小時 40 分，預計於義大利當地時間
+                            <strong>2/11 06:50</strong> 抵達米蘭馬爾彭薩機場（MXP）。
+                        </li>
+                    </ol>
+                </div>
+                <div class="section-block sec-weather">
+                    <span class="sec-label">🌦️ 飛行與保暖提醒</span>
+                    <p>
+                        機艙內較乾燥且冬季歐洲氣溫低，隨身攜帶保濕用品、頸枕與保暖外套（下機後即可直接穿戴應對晨間低溫）。
+                    </p>
+                </div>
+                <div class="section-block sec-safety">
+                    <span class="sec-label">🛡️ 行李與證件提醒</span>
+                    <p>
+                        護照、機票資訊、瑞士/義大利交通憑證、信用卡與常用藥品請放隨身包；托運行李內建議放置追蹤器，並妥善保管行李託運收據。
+                    </p>
+                </div>
+            </article>
+
+            <!-- DAY 1: 2027/02/11 -->
+            <article id="d0211" class="day-card">
+                <div class="day-header">
+                    <div class="day-date">2027/02/11（四）</div>
+                    <div class="day-title">抵達米蘭（MXP）➔ 貝爾加莫（Bergamo）慢活暖身</div>
+                    <div class="day-sub">
+                        核心亮點：搭百年纜車上「上城區（Città Alta）」散步 + 威尼斯城牆眺望 + 下城區拱廊閒逛。
+                    </div>
+                </div>
+
+                <div class="spots-section">
+                    <div class="spots-heading">📍 當日景點深度導覽與地圖</div>
+                    <div class="spot-grid">
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">百年交通體驗</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Funicolare_di_Bergamo_Alta_-_2014.jpg/800px-Funicolare_di_Bergamo_Alta_-_2014.jpg"
+                                    alt="貝爾加莫上城百年纜車"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">貝爾加莫上城百年纜車</h3>
+                                    <span class="spot-en">Funicolare di Bergamo Alta</span>
+                                    <p class="spot-desc">
+                                        自 1887
+                                        年營運至今的歷史登山纜車，短短幾分鐘內穿越厚實的古石城牆，將旅人從現代化的下城區（Città
+                                        Bassa）送往保存完好的中世紀山頂古城。
+                                    </p>
+                                    <div class="spot-tip">💡 站於車廂最前排或最後排車窗，可俯瞰下城街景緩緩退後。</div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Funicolare+di+Bergamo+Alta+Viale+Vittorio+Emanuele+II"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（下城纜車站）</a
+                                >
+                            </div>
+                        </div>
+
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">中世紀古城心臟</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Bergamo_-_Piazza_Vecchia_01.jpg/800px-Bergamo_-_Piazza_Vecchia_01.jpg"
+                                    alt="貝爾加莫舊廣場"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">上城區 &amp; 舊廣場</h3>
+                                    <span class="spot-en">Città Alta &amp; Piazza Vecchia</span>
+                                    <p class="spot-desc">
+                                        被法國文豪斯湯達爾讚譽為「地球上最美的地方」。石板巷弄兩旁林立文藝復興與威尼斯共和國時期建築，廣場中央的孔塔里尼噴泉與市政鐘樓（Campanone）優雅和諧，一旁的聖母大教堂內部壁畫與木雕極為華麗。
+                                    </p>
+                                    <div class="spot-tip">
+                                        💡 沿主街 Via Gombito 漫步至 Piazza Vecchia 僅約 5 分鐘。
+                                    </div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Piazza+Vecchia+Bergamo"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（舊廣場）</a
+                                >
+                            </div>
+                        </div>
+
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">世界文化遺產</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Bergamo_Citt%C3%A0_Alta_Mura_Veneziane.jpg/800px-Bergamo_Citt%C3%A0_Alta_Mura_Veneziane.jpg"
+                                    alt="威尼斯城牆"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">威尼斯城牆</h3>
+                                    <span class="spot-en">Mura Veneziane</span>
+                                    <p class="spot-desc">
+                                        16 世紀由威尼斯共和國興建、全長逾 6 公里的防禦城牆，於 2017 年列入 UNESCO
+                                        世界遺產。沿城牆步道散步可俯瞰倫巴底平原，天氣晴朗時甚至能遠眺米蘭天際線。
+                                    </p>
+                                    <div class="spot-tip">
+                                        💡 黃昏前從聖賈科莫門（Porta San Giacomo）遠眺夕陽最為迷人。
+                                    </div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Porta+San+Giacomo+Bergamo"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（聖賈科莫門）</a
+                                >
+                            </div>
+                        </div>
+
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">下城優雅拱廊</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Bergamo_-_Sentierone.jpg/800px-Bergamo_-_Sentierone.jpg"
+                                    alt="森蒂埃羅內大道"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">下城區 &amp; 森蒂埃羅內大道</h3>
+                                    <span class="spot-en">Città Bassa &amp; Il Sentierone</span>
+                                    <p class="spot-desc">
+                                        相較於上城的古樸，下城區擁有 19
+                                        世紀新古典主義的寬闊林蔭大道與石柱拱廊，聚集精品店、百年咖啡館與劇院，是當地人傍晚散步社交的悠閒生活圈。
+                                    </p>
+                                    <div class="spot-tip">
+                                        💡 距離飯店僅約 5–8 分鐘步程，適合作為調整時差的輕鬆散步區。
+                                    </div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Sentierone+Bergamo"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（下城拱廊大道）</a
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-block sec-rail">
+                    <span class="sec-label">🚄 抵達 MXP 乘車資訊（機場鐵路 vs 機場巴士）</span>
+                    <p>
+                        BR095 於 <strong>06:50</strong> 抵達 MXP，完成入境與領取行李後，預估
+                        <strong>07:45–08:15</strong> 可前往搭乘前往 Bergamo 的交通方式：
+                    </p>
+
+                    <div class="transport-sub">
+                        <span class="transport-sub-title">① 機場鐵路方案（推薦・銜接火車最順）</span>
+                        <ol>
+                            <li>
+                                依 <code>Trains</code> 指標前往 MXP 車站（T2 搭免費接駁車至 T1），購買
+                                <code>Malpensa Aeroporto</code> ➔ <code>Bergamo</code> 車票（通常經
+                                <code>Milano Centrale</code> 轉乘）。
+                            </li>
+                            <li>
+                                <strong>建議搭乘車次</strong>：鎖定 <strong>08:09 或 08:24</strong> 左右出發的
+                                <strong>Malpensa Express</strong> 往 <code>Milano Centrale</code>（約 50
+                                分鐘），抵達中央車站後接續 <strong>09:25 或 10:25 左右</strong> 發車的
+                                <strong>Trenord 區間車（R）</strong> 往 <code>Bergamo</code>（約 50 分鐘），約
+                                <strong>10:15–11:15</strong> 抵達 Bergamo 車站。
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="transport-sub">
+                        <span class="transport-sub-title">② 機場巴士方案（直達或接駁轉乘）</span>
+                        <ol>
+                            <li>
+                                出 MXP 航廈後依 <code>Bus</code> 指標至巴士乘車區（如 Autostradale / Terravision /
+                                FlixBus 路線），可搭機場巴士往 <code>Milano Centrale</code>（約 50–60 分鐘，每 20–30
+                                分鐘一班，建議搭 <strong>08:15–08:45</strong> 班次）再轉火車往 Bergamo；部分時段亦有往
+                                Bergamo 市區/車站方向之直達或接駁巴士可於現場購票確認。
+                            </li>
+                            <li>
+                                抵達 Bergamo 車站後沿站前大道步行約 5 分鐘至
+                                <strong>Hotel Mercure Bergamo Palazzo Dolci</strong> 寄放行李，隨後步行約 15–20
+                                分鐘至下城纜車站上山。
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="section-block sec-food">
+                    <span class="sec-label">🍽️ 在地平價美食</span>
+                    <ul>
+                        <li>
+                            <strong>Il Fornaio（上城區）</strong>：方形披薩（Pizza al taglio）與玉米糕（Polenta），約
+                            €4–6。
+                        </li>
+                        <li>
+                            <strong>Pasticceria Cavour 1880（上城區）</strong>：百年老店，必試發源於此的「鳥巢蛋糕
+                            Polenta e Osei」，單顆約 €4。
+                        </li>
+                    </ul>
+                </div>
+                <div class="section-block sec-weather">
+                    <span class="sec-label">🌦️ 天氣備案</span>
+                    <p>
+                        若下雨或起霧，改逛下城區拱廊街（Sentierone）喝咖啡，或前往
+                        <strong>GAMeC 現代美術館</strong>室內避雨。
+                    </p>
+                </div>
+                <div class="section-block sec-safety">
+                    <span class="sec-label">🛡️ 治安與作息提醒</span>
+                    <p>
+                        火車上行李放視線範圍內、隨身包背胸前；<strong>建議 18:30–19:00 前完成晚餐並回飯店</strong
+                        >，天黑後（約 17:30–18:00 後）避免走偏僻小巷。
+                    </p>
+                </div>
+            </article>
+
+            <!-- DAY 2: 2027/02/12 -->
+            <article id="d0212" class="day-card">
+                <div class="day-header">
+                    <div class="day-date">2027/02/12（五）</div>
+                    <div class="day-title">維羅納（Verona）輕裝一日遊</div>
+                    <div class="day-sub">
+                        核心亮點：維洛納圓形競技場（Arena di
+                        Verona）、老城堡（Castelvecchio）；順路經過香草廣場與茱麗葉之家外圍拍照。
+                    </div>
+                </div>
+
+                <div class="spots-section">
+                    <div class="spots-heading">📍 當日景點深度導覽與地圖</div>
+                    <div class="spot-grid">
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">古羅馬遺跡</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Arena_di_Verona_-_2019.jpg/800px-Arena_di_Verona_-_2019.jpg"
+                                    alt="維洛納圓形競技場"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">維洛納圓形競技場</h3>
+                                    <span class="spot-en">Arena di Verona</span>
+                                    <p class="spot-desc">
+                                        建於西元 1
+                                        世紀（比羅馬競技場更早），是現存保存最完好的古羅馬圓形劇場之一。粉紅色大理石外牆在冬日陽光下格外溫潤，內部至今仍每年舉辦世界級歌劇節。
+                                    </p>
+                                    <div class="spot-tip">
+                                        💡 位於布拉廣場（Piazza Bra）旁，可購票入內登高俯瞰整座古城屋頂。
+                                    </div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Arena+di+Verona"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（圓形競技場）</a
+                                >
+                            </div>
+                        </div>
+
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">紅磚水岸要塞</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Verona_-_Castelvecchio_and_Ponte_Scaligero.jpg/800px-Verona_-_Castelvecchio_and_Ponte_Scaligero.jpg"
+                                    alt="老城堡與斯卡利傑羅橋"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">老城堡 &amp; 斯卡利傑羅橋</h3>
+                                    <span class="spot-en">Castelvecchio &amp; Ponte Scaligero</span>
+                                    <p class="spot-desc">
+                                        14
+                                        世紀統治維羅納的斯卡利傑家族所建的紅磚防禦城堡，橫跨阿迪傑河的鋸齒狀紅磚廊橋極具中世紀氣勢。館內由大師
+                                        Carlo Scarpa 改建的美術館典藏豐富，也是極佳的室內避寒去處。
+                                    </p>
+                                    <div class="spot-tip">
+                                        💡 走上 Ponte Scaligero 紅磚橋吹風看河景完全免費，拍照視野極佳。
+                                    </div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Castelvecchio+Verona"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（老城堡）</a
+                                >
+                            </div>
+                        </div>
+
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">文藝復興市集廣場</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Piazza_delle_Erbe_%28Verona%29.jpg/800px-Piazza_delle_Erbe_%28Verona%29.jpg"
+                                    alt="香草廣場"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">香草廣場</h3>
+                                    <span class="spot-en">Piazza delle Erbe</span>
+                                    <p class="spot-desc">
+                                        自古羅馬時代起便是維羅納的政治與商業中心，四周環繞繪有濕壁畫的馬贊蒂宮、巴洛克式馬費宮與
+                                        84 公尺高的朗貝爾蒂塔，廣場中央有歷史悠久的維羅納聖母噴泉。
+                                    </p>
+                                    <div class="spot-tip">💡 廣場周邊聚集許多地道小餐館，適合中午在此覓食休憩。</div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Piazza+delle+Erbe+Verona"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（香草廣場）</a
+                                >
+                            </div>
+                        </div>
+
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">文學朝聖地標</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Casa_di_Giulietta_-_Verona.jpg/800px-Casa_di_Giulietta_-_Verona.jpg"
+                                    alt="茱麗葉之家"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">茱麗葉之家（外圍巡禮）</h3>
+                                    <span class="spot-en">Casa di Giulietta</span>
+                                    <p class="spot-desc">
+                                        莎士比亞筆下《羅密歐與茱麗葉》的靈感地標，擁有 13
+                                        世紀哥德式磚造建築與著名的石雕陽台。因中庭人潮較多，建議在外圍或中庭快速打卡留念即可，把時間留給古城散步。
+                                    </p>
+                                    <div class="spot-tip">💡 入口拱廊人潮擁擠時務必留意隨身背包與口袋財物。</div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Casa+di+Giulietta+Verona"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（茱麗葉之家）</a
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-block sec-rail">
+                    <span class="sec-label">🚄 鐵路與移動動線</span>
+                    <ol>
+                        <li>
+                            自飯店步行 5 分鐘至 Bergamo 車站，搭 Trenitalia 火車經 Brescia 轉乘至
+                            <code>Verona Porta Nuova</code>（約 1 小時 30 分～1 小時 50 分）。
+                        </li>
+                        <li>
+                            出 Verona Porta Nuova 車站沿 Corso Porta Nuova 步行約 15–20
+                            分鐘平路直達布拉廣場（圓形競技場），再步行約 10 分鐘至老城堡。
+                        </li>
+                    </ol>
+                </div>
+                <div class="section-block sec-food">
+                    <span class="sec-label">🍽️ 在地平價美食</span>
+                    <ul>
+                        <li><strong>La Bottega della Gina</strong>：香草廣場旁手工義大利麵小店，現煮麵食約 €8–11。</li>
+                        <li>
+                            <strong>Osteria Caffè Monte Baldo</strong>：威尼斯風味小點（Cicchetti，每份約
+                            €2.5–4）配當地紅酒。
+                        </li>
+                    </ul>
+                </div>
+                <div class="section-block sec-weather">
+                    <span class="sec-label">🌦️ 天氣備案</span>
+                    <p>
+                        遇冬雨可改進
+                        <strong>老城堡博物館（Castelvecchio Museum）</strong>室內參觀，或於香草廣場旁咖啡館休息。
+                    </p>
+                </div>
+                <div class="section-block sec-safety">
+                    <span class="sec-label">🛡️ 治安與作息提醒</span>
+                    <p>
+                        廣場與車站人潮多，對搭訕、遞手環或問路者保持距離並快步離開；<strong
+                            >建議 17:30 左右搭火車返回貝爾加莫</strong
+                        >用餐。
+                    </p>
+                </div>
+            </article>
+
+            <!-- DAY 3: 2027/02/13 -->
+            <article id="d0213" class="day-card">
+                <div class="day-header">
+                    <div class="day-date">2027/02/13（六）</div>
+                    <div class="day-title">貝爾加莫 ➔ 蒂拉諾 ➔ 聖莫里茲（St. Moritz）</div>
+                    <div class="day-sub">
+                        核心亮點：搭伯連納一般區間車（世界遺產鐵道、自由換窗拍照）+ 聖莫里茲湖畔冰湖雪景散步。
+                    </div>
+                </div>
+
+                <div class="spots-section">
+                    <div class="spots-heading">📍 當日景點深度導覽與地圖</div>
+                    <div class="spot-grid">
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">世界遺產景觀鐵道</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Brusio_spiral_viaduct_2018.jpg/800px-Brusio_spiral_viaduct_2018.jpg"
+                                    alt="伯連納鐵道與布魯西奧螺旋高架橋"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">伯連納鐵道（一般區間車體驗）</h3>
+                                    <span class="spot-en">Bernina Railway · Brusio &amp; Ospizio Bernina</span>
+                                    <p class="spot-desc">
+                                        列名 UNESCO 世界遺產的雷蒂亞鐵路（RhB）經典路線。火車不靠齒軌便攀升至海拔 2,253
+                                        公尺的伯連納山口，沿途經過著名的 360 度「布魯西奧螺旋石拱橋」、冰川湖 Lago
+                                        Bianco 與莫特拉奇冰川前緣。
+                                    </p>
+                                    <div class="spot-tip">
+                                        💡 搭乘紅色一般區間車不需訂位費，且車窗可拉下拍攝無反光雪景大片！
+                                    </div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Brusio+Spiral+Viaduct+Switzerland"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（布魯西奧螺旋橋）</a
+                                >
+                            </div>
+                        </div>
+
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">阿爾卑斯奢華雪鎮</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/St._Moritz_in_winter.jpg/800px-St._Moritz_in_winter.jpg"
+                                    alt="聖莫里茲湖冬季雪景"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">聖莫里茲湖 &amp; 恩加丁山谷</h3>
+                                    <span class="spot-en">Lake St. Moritz (Lej da San Murezzan)</span>
+                                    <p class="spot-desc">
+                                        兩度舉辦冬季奧運的瑞士傳奇度假勝地，海拔 1,822 公尺。每年 2
+                                        月聖莫里茲湖面完全結冰並覆蓋厚雪，化身為著名的「白草地（White
+                                        Turf）」冰上賽馬與雪地馬球舞台，環湖步道平整好走。
+                                    </p>
+                                    <div class="spot-tip">
+                                        💡 飯店 Waldhaus am See 就在湖畔，推開窗即享絕美雪湖風光。
+                                    </div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Lake+St.+Moritz+Switzerland"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（聖莫里茲湖）</a
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-block sec-rail">
+                    <span class="sec-label">🚄 鐵路與移動動線</span>
+                    <ol>
+                        <li>
+                            建議搭清晨（約 07:00–07:30）Trenord 區間車從 Bergamo 至 <code>Lecco</code>（約 40
+                            分鐘），站內換乘往 <code>Tirano</code> 的區間車（約 1 小時 30 分）。
+                        </li>
+                        <li>抵達 Tirano 站後，出站<strong>左轉走約 50 公尺</strong>即為瑞士 RhB 車站。</li>
+                        <li>
+                            持當日 Saver Day Pass 直接上瑞士<strong>紅色一般區間車（Regio / IR）</strong>往
+                            <code>St. Moritz</code>（約 2 小時 15 分）。
+                        </li>
+                        <li>
+                            出 St. Moritz 車站沿湖畔步道步行約 8–10 分鐘（或請飯店接駁）前往
+                            <strong>Hotel Restaurant Waldhaus am See</strong>。
+                        </li>
+                    </ol>
+                </div>
+                <div class="section-block sec-food">
+                    <span class="sec-label">🍽️ 在地平價美食</span>
+                    <ul>
+                        <li><strong>Cafe Hanselmann（聖莫里茲市中心）</strong>：恩加丁堅果塔配熱巧克力約 CHF 8–12。</li>
+                        <li>
+                            <strong>Coop 超市餐廳（車站附近）</strong>：現烤雞腿、義大利麵等自助熱食，約 CHF 12–16。
+                        </li>
+                    </ul>
+                </div>
+                <div class="section-block sec-weather">
+                    <span class="sec-label">🌦️ 天氣備案</span>
+                    <p>2 月湖面多結冰覆雪，若遇大風雪不宜久走，改搭車站旁室內手扶梯上 Dorf 市中心逛街或看室內展館。</p>
+                </div>
+                <div class="section-block sec-safety">
+                    <span class="sec-label">🛡️ 治安與作息提醒</span>
+                    <p>
+                        清晨在 Bergamo 月台留意隨身物品；入瑞士治安佳，但<strong
+                            >17:00 天黑後氣溫驟降且湖邊光線較少，避免晚間單獨走到偏僻湖畔</strong
+                        >，建議 18:30 前安頓並於明亮處用餐。
+                    </p>
+                </div>
+            </article>
+
+            <!-- DAY 4: 2027/02/14 -->
+            <article id="d0214" class="day-card">
+                <div class="day-header">
+                    <div class="day-date">2027/02/14（日）</div>
+                    <div class="day-title">聖莫里茲 ➔ 策馬特（Zermatt）</div>
+                    <div class="day-sub">
+                        核心亮點：搭一般區間車橫越冰河列車黃金路線（蘭德瓦薩高架橋、萊茵峽谷、上阿爾卑斯山口），傍晚入住無車山城策馬特。
+                    </div>
+                </div>
+
+                <div class="spots-section">
+                    <div class="spots-heading">📍 當日景點深度導覽與地圖</div>
+                    <div class="spot-grid">
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">阿爾卑斯工程奇蹟</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Landwasser_Viaduct_2015.jpg/800px-Landwasser_Viaduct_2015.jpg"
+                                    alt="蘭德瓦薩高架橋"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">蘭德瓦薩高架橋 &amp; 萊茵峽谷</h3>
+                                    <span class="spot-en">Landwasser Viaduct &amp; Ruinaulta</span>
+                                    <p class="spot-desc">
+                                        冰河列車路線最經典的兩大奇觀：火車在 65
+                                        公尺高的弧形石灰岩高架橋上飛馳後直接鑽入垂直峭壁隧道；隨後穿越素有「瑞士大峽谷」之稱的萊茵峽谷（Ruinaulta），冬日白雪覆蓋石灰岩壁與碧綠河水，宛如水墨畫。
+                                    </p>
+                                    <div class="spot-tip">
+                                        💡 離開 Filisur 站後約 2 分鐘即經過蘭德瓦薩高架橋，請提前準備相機！
+                                    </div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Landwasser+Viaduct+Switzerland"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（蘭德瓦薩高架橋）</a
+                                >
+                            </div>
+                        </div>
+
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">環保無車山城</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Zermatt_and_Matterhorn_in_winter.jpg/800px-Zermatt_and_Matterhorn_in_winter.jpg"
+                                    alt="策馬特班霍夫大街與馬特洪峰"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">策馬特小鎮 &amp; 班霍夫大街</h3>
+                                    <span class="spot-en">Zermatt &amp; Bahnhofstrasse</span>
+                                    <p class="spot-desc">
+                                        坐落於馬特洪峰腳下的純淨無車小鎮，鎮內禁止燃油車通行，僅見小巧電動車與馬車穿梭。主街
+                                        Bahnhofstrasse
+                                        兩旁林立傳統木造建築、戶外裝備店、巧克力工坊與溫馨餐廳，夜晚燈火溫暖迷人。
+                                    </p>
+                                    <div class="spot-tip">
+                                        💡 傍晚抵達後可先在主街採買隔日補給並感受阿爾卑斯雪夜氛圍。
+                                    </div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Bahnhofstrasse+Zermatt"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（策馬特主街）</a
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-block sec-rail">
+                    <span class="sec-label">🚄 鐵路與移動動線</span>
+                    <ol>
+                        <li>
+                            持當日 Saver Day Pass 自 St. Moritz 出發，依 SBB App 轉乘指示前往 <code>Zermatt</code>（經
+                            Chur/Filisur、Disentis/Mustér、Andermatt 搭 MGB 齒軌火車，再於 Visp/Brig 轉車，全程約 7.5–8
+                            小時）。
+                        </li>
+                        <li>
+                            策馬特為無車小鎮，出站步行約 8–10 分鐘至 Sunnegga 纜車站旁民宿（若積雪拖大行李可搭電動計程車
+                            E-Taxi 約 CHF 15–20）。
+                        </li>
+                    </ol>
+                </div>
+                <div class="section-block sec-food">
+                    <span class="sec-label">🍽️ 在地平價美食</span>
+                    <ul>
+                        <li>
+                            <strong>Fuchs Bakery（策馬特主街）</strong>：鹹派、三明治與麵包約 CHF
+                            6–10，也可買作隔天午餐。
+                        </li>
+                        <li><strong>Grampi's（主街）</strong>：窯烤披薩與義大利麵約 CHF 20–26。</li>
+                    </ul>
+                </div>
+                <div class="section-block sec-weather">
+                    <span class="sec-label">🌦️ 天氣備案</span>
+                    <p>全程以鐵路移動為主，若遇高山暴雪請隨時留意 SBB App 即時路況與轉乘通知。</p>
+                </div>
+                <div class="section-block sec-safety">
+                    <span class="sec-label">🛡️ 治安與作息提醒</span>
+                    <p>
+                        策馬特治安良好，但冬季夜晚路面易有積雪或暗冰，走路請放慢腳步、穿防滑鞋；建議約 17:30–18:30
+                        抵達，晚餐後 21:00–22:00 回民宿休息。
+                    </p>
+                </div>
+            </article>
+
+            <!-- DAY 5: 2027/02/15 -->
+            <article id="d0215" class="day-card">
+                <div class="day-header">
+                    <div class="day-date">2027/02/15（一）</div>
+                    <div class="day-title">策馬特：雙峰精華觀光（高納葛拉特 + 冰川天堂）</div>
+                    <div class="day-sub">
+                        核心亮點：高納葛拉特（Gornergrat）眺望馬特洪峰與冰河群 + 冰川天堂（Matterhorn Glacier
+                        Paradise）與千年冰宮 + 瓦萊州老街。
+                    </div>
+                </div>
+
+                <div class="spots-section">
+                    <div class="spots-heading">📍 當日景點深度導覽與地圖</div>
+                    <div class="spot-grid">
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">海拔 3,089m · 黃金觀景台</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Gornergrat_and_Matterhorn.jpg/800px-Gornergrat_and_Matterhorn.jpg"
+                                    alt="高納葛拉特觀景台與馬特洪峰"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">高納葛拉特觀景台</h3>
+                                    <span class="spot-en">Gornergrat (3,089m)</span>
+                                    <p class="spot-desc">
+                                        搭乘歐洲海拔最高的露天齒軌火車直達 3,089 公尺觀景台，眼前是 29 座海拔超過 4,000
+                                        公尺的雄偉雪峰與瑞士第二大冰河「高納冰河（Gornergletscher）」，能以最經典的角度飽覽馬特洪峰金字塔全貌。
+                                    </p>
+                                    <div class="spot-tip">
+                                        💡 上山請坐火車行進方向「右側」，上午順光拍攝馬特洪峰最清晰！
+                                    </div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Gornergrat+Zermatt"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（高納葛拉特）</a
+                                >
+                            </div>
+                        </div>
+
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">海拔 3,883m · 歐洲最高纜車站</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Klein_Matterhorn_Glacier_Palace.jpg/800px-Klein_Matterhorn_Glacier_Palace.jpg"
+                                    alt="馬特洪峰冰川天堂與冰宮"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">馬特洪峰冰川天堂 &amp; 冰宮</h3>
+                                    <span class="spot-en">Matterhorn Glacier Paradise (3,883m)</span>
+                                    <p class="spot-desc">
+                                        搭乘高空纜車登上歐洲最高觀景台（3,883 公尺），360 度環視瑞士、義大利與法國境內共
+                                        38 座阿爾卑斯巨峰；並可搭乘電梯深入冰河下方 15 公尺的「天然冰宮（Glacier
+                                        Palace）」，欣賞晶瑩剔透的冰雕與冰裂隙。
+                                    </p>
+                                    <div class="spot-tip">
+                                        💡 海拔近 3,900 公尺氣溫極低且空氣稀薄，放慢步伐、注意保暖與防曬。
+                                    </div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Matterhorn+Glacier+Paradise+Zermatt"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（冰川天堂）</a
+                                >
+                            </div>
+                        </div>
+
+                        <div class="spot-card full-span">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">16 世紀百年木屋聚落</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Hinterdorfstrasse_Zermatt.jpg/800px-Hinterdorfstrasse_Zermatt.jpg"
+                                    alt="策馬特瓦萊州老街"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">策馬特老街（瓦萊州古木屋區）</h3>
+                                    <span class="spot-en">Hinterdorfstrasse</span>
+                                    <p class="spot-desc">
+                                        隱身於主街旁的歷史巷弄，保留了超過 30 棟建於 16 至 18
+                                        世紀的傳統落葉松木穀倉與住宅。屋腳下方獨特的「圓盤形石板（Mäuseplatten）」設計，是古人用來防止老鼠爬入糧倉的智慧結晶，積雪時格外如童話村落。
+                                    </p>
+                                    <div class="spot-tip">
+                                        💡 中午下山用餐後順路散步 10 分鐘即可逛完，緊鄰教區教堂（St. Mauritius）。
+                                    </div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Hinterdorfstrasse+Zermatt"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（策馬特老街）</a
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-block sec-rail">
+                    <span class="sec-label">🚄 登山鐵路與纜車動線</span>
+                    <ol>
+                        <li>
+                            <strong>上午（約 08:30–12:00）高納葛拉特</strong>：步行約 8 分鐘至策馬特車站對面
+                            <a href="https://www.gornergrat.ch/" target="_blank" rel="noopener">Gornergrat Bahn</a>
+                            搭齒軌火車上山（約 33 分鐘，坐右側看馬特洪峰），清晨順光拍照後約 11:30 下山。
+                        </li>
+                        <li><strong>中午（約 12:15–13:30）</strong>：回主街簡餐並逛老街（Hinterdorf）。</li>
+                        <li>
+                            <strong>下午（約 13:30–16:30）冰川天堂</strong>：步行約 12–15 分鐘至南端 Matterhorn Express
+                            纜車站，搭纜車上山並參觀海拔 3,883 公尺觀景台與室內冰宮。
+                        </li>
+                        <li><strong>傍晚（約 16:30–17:30）</strong>：下山後先至雪具店試穿明日雪鞋與雪板並寄放店內。</li>
+                    </ol>
+                </div>
+                <div class="section-block sec-food">
+                    <span class="sec-label">🍽️ 在地平價美食</span>
+                    <p>策馬特主街烘焙坊、外帶簡餐或超市補給（如 Fuchs Bakery 或 Coop），控制單餐預算並留體力。</p>
+                </div>
+                <div class="section-block sec-weather">
+                    <span class="sec-label">🌦️ 天氣備案</span>
+                    <p>
+                        若一早雲層厚重遮住馬特洪峰，<strong>立即與 2/16 滑雪日對調</strong
+                        >，或先上冰川天堂看室內冰宮，高納葛拉特留待放晴日。
+                    </p>
+                </div>
+                <div class="section-block sec-safety">
+                    <span class="sec-label">🛡️ 治安與作息提醒</span>
+                    <p>高山日照約 17:00 結束，下山後先回民宿放裝備、沖澡休息，18:30 再出門用餐，保持鬆弛節奏。</p>
+                </div>
+            </article>
+
+            <!-- DAY 6: 2027/02/16 -->
+            <article id="d0216" class="day-card">
+                <div class="day-header">
+                    <div class="day-date">2027/02/16（二）</div>
+                    <div class="day-title">策馬特：滑雪日（日本綠～紅線程度調整）</div>
+                    <div class="day-sub">
+                        核心亮點：Sunnegga 陽光露台與 Wolli 初心者雪場暖身 + 景觀藍線（5、6 號雪道）暢滑體驗。
+                    </div>
+                </div>
+
+                <div class="spots-section">
+                    <div class="spots-heading">📍 當日雪場區域導覽與地圖</div>
+                    <div class="spot-grid">
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">陽光露台 · 暖身起點</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Sunnegga_and_Matterhorn.jpg/800px-Sunnegga_and_Matterhorn.jpg"
+                                    alt="Sunnegga 雪場與馬特洪峰"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">蘇內加陽光露台 &amp; Wolli 練習區</h3>
+                                    <span class="spot-en">Sunnegga (2,288m) &amp; Wolli Park</span>
+                                    <p class="spot-desc">
+                                        從鎮內搭地下穿山纜車僅需 3 分鐘即達海拔 2,288 公尺的
+                                        Sunnegga，這裡日照充足、視野毫無遮蔽地正對馬特洪峰。Wolli Park
+                                        設有魔毯與平緩坡道，最適合作為早上找回雪感的暖身區。
+                                    </p>
+                                    <div class="spot-tip">
+                                        💡 暖身 30–60 分鐘、熟悉歐洲雪質與板感後即可前往藍線滑行。
+                                    </div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Sunnegga+Zermatt"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（Sunnegga 站）</a
+                                >
+                            </div>
+                        </div>
+
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">景觀藍線 · 舒適滑行</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Skiing_in_Zermatt.jpg/800px-Skiing_in_Zermatt.jpg"
+                                    alt="策馬特藍線雪道滑行"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">Sunnegga 5、6 號景觀藍線</h3>
+                                    <span class="spot-en">Blue Runs #5 &amp; #6 (Blauherd – Sunnegga)</span>
+                                    <p class="spot-desc">
+                                        策馬特最受好評的寬闊藍線區域，雪道寬敞、坡度均勻，滑行途中馬特洪峰始終在視線前方相伴，非常適合台灣雪友「日本綠線～紅線」程度享受純粹刻滑樂趣。
+                                    </p>
+                                    <div class="spot-tip">
+                                        💡 午後建議搭地下纜車下山回村，避開傍晚雪況較硬、人潮較多的下山雪道。
+                                    </div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Zermatt+Sunnegga+Talstation"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（山下纜車站）</a
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-block sec-ski">
+                    <span class="sec-label">🎿 程度與裝備建議</span>
+                    <ul>
+                        <li>
+                            日本綠～紅線程度在策馬特建議以<strong>藍線（如 Sunnegga 5、6 號藍線）與平緩藍線</strong
+                            >為主，不硬衝陡峭紅線或午後狀況較硬的下山回村雪道。
+                        </li>
+                        <li>
+                            民宿距 Sunnegga 地下纜車站步行約 3 分鐘，可提前於
+                            <a href="https://www.flexrent.ch/" target="_blank" rel="noopener">FLEXRENT</a> 或
+                            <a href="https://www.bayardsport.ch/" target="_blank" rel="noopener">Bayard Sport</a> 預約
+                            Sunnegga 纜車站對面門市，享早鳥優惠與免費過夜寄放/烘鞋。
+                        </li>
+                        <li>
+                            雪票可於
+                            <a href="https://www.matterhornparadise.ch/en" target="_blank" rel="noopener"
+                                >Matterhorn Paradise</a
+                            >
+                            確認隔天天氣後購買；上午滑 2–2.5 小時就休息吃午餐，下午視體力滑 1–2 趟即收工。
+                        </li>
+                    </ul>
+                </div>
+                <div class="section-block sec-food">
+                    <span class="sec-label">🍽️ 雪場平價美食</span>
+                    <p>
+                        <strong>Buffet &amp; Bar Sunnegga</strong>（Sunnegga
+                        纜車站出口旁露台）：瑞士薯餅（Rösti）或熱湯配麵包約 CHF 18–25。
+                    </p>
+                </div>
+                <div class="section-block sec-weather">
+                    <span class="sec-label">🌦️ 天氣備案</span>
+                    <p>若遇起霧或強風雪，縮短戶外滑行時間，提早下山喝熱飲、泡澡或逛小鎮。</p>
+                </div>
+                <div class="section-block sec-safety">
+                    <span class="sec-label">🛡️ 治安與作息提醒</span>
+                    <p>高山日照強且寒冷，注意防曬與防寒；傍晚 16:30–17:00 下山回民宿休息，18:30 再出門吃晚餐。</p>
+                </div>
+            </article>
+
+            <!-- DAY 7: 2027/02/17 -->
+            <article id="d0217" class="day-card">
+                <div class="day-header">
+                    <div class="day-date">2027/02/17（三）</div>
+                    <div class="day-title">策馬特 ➔ 米蘭（Milan）</div>
+                    <div class="day-sub">
+                        核心亮點：上午天氣緩衝（補看馬特洪峰或小鎮慢遊），中午南下米蘭，傍晚走訪運河區（Navigli）體驗義式餐前酒。
+                    </div>
+                </div>
+
+                <div class="spots-section">
+                    <div class="spots-heading">📍 當日景點深度導覽與地圖</div>
+                    <div class="spot-grid">
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">上午彈性亮點</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Kirchbr%C3%BCcke_Zermatt_Matterhorn.jpg/800px-Kirchbr%C3%BCcke_Zermatt_Matterhorn.jpg"
+                                    alt="策馬特教堂橋看馬特洪峰"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">策馬特教堂橋（早晨日出黃金峰）</h3>
+                                    <span class="spot-en">Kirchbrücke Bridge</span>
+                                    <p class="spot-desc">
+                                        距離主街與教堂僅數步之遙的小橋，是策馬特鎮內拍攝馬特洪峰倒映與日出「黃金峰（日照金山）」的經典免費機位。若前兩日天氣未盡理想，上午亦可利用此緩衝時段再次登頂補考。
+                                    </p>
+                                    <div class="spot-tip">
+                                        💡 2 月日出約在 07:30–07:45 左右，穿暖和走出門 5 分鐘即可拍到！
+                                    </div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Kirchbr%C3%BCcke+Zermatt"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（策馬特教堂橋）</a
+                                >
+                            </div>
+                        </div>
+
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">達文西參與設計水閘</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Naviglio_Grande_Milano_tramonto.jpg/800px-Naviglio_Grande_Milano_tramonto.jpg"
+                                    alt="米蘭運河區黃昏"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">米蘭大運河區</h3>
+                                    <span class="spot-en">Naviglio Grande (Navigli)</span>
+                                    <p class="spot-desc">
+                                        昔日運送建造米蘭大教堂大理石的水道，其中水閘系統更曾由達文西參與改良設計。如今運河兩岸布滿文創小店、畫廊與餐酒館，黃昏華燈初上時水面波光粼粼，是體驗米蘭道地
+                                        Aperitivo 餐前酒文化的最佳去處。
+                                    </p>
+                                    <div class="spot-tip">
+                                        💡 建議 17:30–19:30 黃昏時段造訪最美，用餐後即搭地鐵返回飯店。
+                                    </div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Naviglio+Grande+Milano"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（米蘭大運河）</a
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-block sec-rail">
+                    <span class="sec-label">🚄 鐵路與移動動線</span>
+                    <ol>
+                        <li>
+                            <strong>分段購票最划算</strong>：先在 SBB App 買 <code>Zermatt</code> ➔
+                            <code>Domodossola</code> 半價票（約 1 小時 45 分），再於 Trenord App 買
+                            <code>Domodossola</code> ➔ <code>Milano Centrale</code> 的 RegioExpress（RE4）區間快車（約 1
+                            小時 45 分）。
+                        </li>
+                        <li>抵達米蘭中央車站後，步行約 3–5 分鐘至 <strong>Hotel Berna</strong>。</li>
+                        <li>
+                            傍晚自中央車站搭米蘭地鐵綠線（M2）往 Abbiategrasso 方向至
+                            <code>Porta Genova FS</code> 站（閘門可直接刷感應式信用卡/Apple Pay），步行約 3
+                            分鐘至運河區（Navigli）。
+                        </li>
+                    </ol>
+                </div>
+                <div class="section-block sec-food">
+                    <span class="sec-label">🍽️ 在地平價美食</span>
+                    <p>
+                        <strong>運河區 Aperitivo（建議 17:30–19:00 體驗）</strong>：點一杯調酒或氣泡酒（約
+                        €10–13），通常附贈免費起司、火腿、佛卡夏或小點心拼盤，可當作輕晚餐。
+                    </p>
+                </div>
+                <div class="section-block sec-weather">
+                    <span class="sec-label">🌦️ 天氣備案</span>
+                    <p>若米蘭下雨，運河區改為短暫走訪後提早搭地鐵回中央車站周邊用餐。</p>
+                </div>
+                <div class="section-block sec-safety">
+                    <span class="sec-label">🛡️ 治安與作息提醒（⚠️ 重點）</span>
+                    <p>
+                        米蘭中央車站周邊與運河區夜晚治安風險較高，<strong
+                            >建議 19:30–20:00 左右就搭地鐵回中央車站</strong
+                        >，回飯店走寬敞明亮大馬路，<strong>避免 22:00 以後還在外面逗留</strong>。
+                    </p>
+                </div>
+            </article>
+
+            <!-- DAY 8: 2027/02/18 -->
+            <article id="d0218" class="day-card">
+                <div class="day-header">
+                    <div class="day-date">2027/02/18（四）</div>
+                    <div class="day-title">米蘭市區經典漫步</div>
+                    <div class="day-sub">
+                        核心亮點：米蘭主教座堂（Duomo，登頂）、埃馬努埃萊二世拱廊、斯福爾扎古堡、達文西《最後的晚餐》。
+                    </div>
+                </div>
+
+                <div class="spots-section">
+                    <div class="spots-heading">📍 當日景點深度導覽與地圖</div>
+                    <div class="spot-grid">
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">哥德式大理石奇蹟</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Milan_Cathedral_from_Piazza_del_Duomo.jpg/800px-Milan_Cathedral_from_Piazza_del_Duomo.jpg"
+                                    alt="米蘭主教座堂"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">米蘭主教座堂（含露台登頂）</h3>
+                                    <span class="spot-en">Duomo di Milano</span>
+                                    <p class="spot-desc">
+                                        歷時近六個世紀完工的世界最大哥德式教堂之一，整座建築由潔白粉嫩的坎多利亞大理石雕琢而成，擁有
+                                        135 座尖塔與逾 3,400
+                                        尊雕像。搭乘電梯登上教堂屋頂露台，可近距離穿梭於石雕尖塔森林之間並俯瞰米蘭市景。
+                                    </p>
+                                    <div class="spot-tip">
+                                        💡 務必提前官網預訂「電梯登頂＋教堂」套票，早上 09:30 場次人潮最少、光線最柔和。
+                                    </div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Duomo+di+Milano"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（米蘭大教堂）</a
+                                >
+                            </div>
+                        </div>
+
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">米蘭客廳 · 玻璃穹頂</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Galleria_Vittorio_Emanuele_II_Milano.jpg/800px-Galleria_Vittorio_Emanuele_II_Milano.jpg"
+                                    alt="埃馬努埃萊二世拱廊"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">埃馬努埃萊二世拱廊</h3>
+                                    <span class="spot-en">Galleria Vittorio Emanuele II</span>
+                                    <p class="spot-desc">
+                                        緊鄰大教堂廣場、建於 1865
+                                        年的奢華十字形購物長廊，擁有壯麗的鑄鐵玻璃八角形穹頂與精緻馬賽克地磚。除了國際精品與百年咖啡館外，地板上的「都靈公牛」馬賽克更是旅客踩踏轉圈祈求好運的傳統打卡點。
+                                    </p>
+                                    <div class="spot-tip">
+                                        💡 抬頭仰望穹頂四幅代表歐、亞、非、美四大洲的半月形壁畫細節極美。
+                                    </div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Galleria+Vittorio+Emanuele+II+Milano"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（二世拱廊）</a
+                                >
+                            </div>
+                        </div>
+
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">文藝復興宮廷城堡</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Castello_Sforzesco_-_Milano.jpg/800px-Castello_Sforzesco_-_Milano.jpg"
+                                    alt="斯福爾扎古堡"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">斯福爾扎古堡 &amp; 森皮奧內公園</h3>
+                                    <span class="spot-en">Castello Sforzesco &amp; Parco Sempione</span>
+                                    <p class="spot-desc">
+                                        15
+                                        世紀由米蘭公爵斯福爾扎家族重建的紅磚巨型堡壘，達文西亦曾受邀參與內部裝飾設計。古堡中庭免費開放散步，內部博物館更珍藏米開朗基羅生前最後一件未完成雕塑《隆達尼尼的聖殤像》。
+                                    </p>
+                                    <div class="spot-tip">💡 穿越古堡中庭即可直通後方的森皮奧內公園與和平門。</div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Castello+Sforzesco+Milano"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（斯福爾扎古堡）</a
+                                >
+                            </div>
+                        </div>
+
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">世界遺產 · 藝術巔峰</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/%C3%9Altima_Cena_-_Da_Vinci_5.jpg/800px-%C3%9Altima_Cena_-_Da_Vinci_5.jpg"
+                                    alt="達文西最後的晚餐"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">達文西《最後的晚餐》（恩寵聖母教堂）</h3>
+                                    <span class="spot-en">Cenacolo Vinciano · Santa Maria delle Grazie</span>
+                                    <p class="spot-desc">
+                                        李奧納多·達文西於 1495–1498
+                                        年繪於恩寵聖母教堂修道院食堂牆面的曠世鉅作，精準捕捉耶穌宣告「你們當中有一人要出賣我」瞬間十二門徒的戲劇性神態。為保護壁畫，每次僅開放約
+                                        30 名觀眾入場參觀 15 分鐘。
+                                    </p>
+                                    <div class="spot-tip">
+                                        💡 務必攜帶護照核對實名制門票，並提前 30 分鐘至右側售票處換票。
+                                    </div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Museo+del+Cenacolo+Vinciano+Milano"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（最後的晚餐）</a
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-block sec-rail">
+                    <span class="sec-label">🚄 鐵路與移動動線</span>
+                    <ol>
+                        <li>
+                            自中央車站搭地鐵黃線（M3）至 <code>Duomo</code> 站（刷感應式信用卡進站），建議預約上午（如
+                            09:30）登頂與教堂門票，隨後逛二世拱廊。
+                        </li>
+                        <li>步行約 12 分鐘至斯福爾扎古堡中庭與森皮奧內公園散步。</li>
+                        <li>
+                            步行約 15 分鐘至恩寵聖母教堂參觀《最後的晚餐》（需提前於
+                            <a href="https://cenacolovinciano.vivaticket.it/" target="_blank" rel="noopener"
+                                >最後的晚餐官方售票網站</a
+                            >
+                            預約時段，並提前 30 分鐘到場）。
+                        </li>
+                    </ol>
+                </div>
+                <div class="section-block sec-food">
+                    <span class="sec-label">🍽️ 在地平價美食</span>
+                    <ul>
+                        <li><strong>Luini Panzerotti</strong>：大教堂旁炸起司番茄餡餅，一顆約 €3–3.5。</li>
+                        <li><strong>Spontini</strong>：米蘭厚片披薩，一片瑪格麗特約 €6–7。</li>
+                        <li>
+                            <strong>Osteria da Fortunata（布雷拉區）</strong>：手工現桿寬麵配慢燉肉醬/牛尾，約 €16–20。
+                        </li>
+                    </ul>
+                </div>
+                <div class="section-block sec-weather">
+                    <span class="sec-label">🌦️ 天氣備案</span>
+                    <p>遇大雨取消戶外公園散步，改逛二世拱廊 / La Rinascente 百貨，或搭地鐵前往布雷拉美術館室內參觀。</p>
+                </div>
+                <div class="section-block sec-safety">
+                    <span class="sec-label">🛡️ 治安與作息提醒</span>
+                    <p>
+                        Duomo 廣場、拱廊與地鐵車廂為扒手熱點，包包放胸前、地鐵關門前勿將物品靠近車門；<strong
+                            >建議 18:00 左右回到中央車站附近吃晚餐並整理行李</strong
+                        >，晚上不晚歸。
+                    </p>
+                </div>
+            </article>
+
+            <!-- DAY 9: 2027/02/19 -->
+            <article id="d0219" class="day-card">
+                <div class="day-header">
+                    <div class="day-date">2027/02/19（五）</div>
+                    <div class="day-title">米蘭 ➔ 馬爾彭薩機場（MXP）搭機返台（BR096 ➔ BR075 接續曼谷）</div>
+                    <div class="day-sub">
+                        BR096 於 11:00 自 MXP 起飛；已預留 3 小時到場時間，搭機返台並銜接後續往曼谷航班。
+                    </div>
+                </div>
+
+                <div class="spots-section">
+                    <div class="spots-heading">📍 當日關鍵節點與地圖</div>
+                    <div class="spot-grid">
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">出發樞紐</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Milano_Centrale_-_Facciata.jpg/800px-Milano_Centrale_-_Facciata.jpg"
+                                    alt="米蘭中央車站"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">米蘭中央車站</h3>
+                                    <span class="spot-en">Stazione di Milano Centrale</span>
+                                    <p class="spot-desc">
+                                        融合新藝術風格與宏偉石柱拱頂的歐洲建築地標。Malpensa Express
+                                        機場快線通常停靠於最左側的 1 號或 2
+                                        號月台，進入車站大廳後直接往最左側月台走即可。
+                                    </p>
+                                    <div class="spot-tip">
+                                        💡 距離 Hotel Berna 步行僅約 4 分鐘，清晨出發請結伴同行。
+                                    </div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Milano+Centrale+Railway+Station"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（米蘭中央車站）</a
+                                >
+                            </div>
+                        </div>
+
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">離境與退稅</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Milan_Malpensa_Airport_Terminal_1.jpg/800px-Milan_Malpensa_Airport_Terminal_1.jpg"
+                                    alt="米蘭馬爾彭薩機場"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">米蘭馬爾彭薩機場（MXP）</h3>
+                                    <span class="spot-en">Aeroporto di Milano-Malpensa</span>
+                                    <p class="spot-desc">
+                                        BR096 預計 <strong>11:00</strong> 起飛，依回程預留 3 小時需求，需於
+                                        <strong>08:00 前抵達機場</strong>（若需海關退稅蓋章建議 07:30
+                                        到）。完成退稅、托運與安檢後搭機返回台北（2/20 約 06:10 抵 TPE T2），並銜接
+                                        <strong>2/20 07:40 BR075</strong> 前往曼谷。
+                                    </p>
+                                    <div class="spot-tip">
+                                        💡 機場鐵路與巴士單程約 50–60 分鐘，務必搭上
+                                        <strong>06:20–06:50 左右</strong> 的班次。
+                                    </div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Milan+Malpensa+Airport+Terminal+1"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（馬爾彭薩機場）</a
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-block sec-rail">
+                    <span class="sec-label">🚄 離開 MXP 乘車資訊（機場鐵路 vs 機場巴士・預留 3 小時）</span>
+                    <p>
+                        航班 <strong>BR096 於 11:00 起飛</strong>，預留 3 小時代表需於
+                        <strong>08:00 前抵達 MXP 機場</strong>（退稅請再提早 30 分鐘）：
+                    </p>
+
+                    <div class="transport-sub">
+                        <span class="transport-sub-title">① 機場鐵路方案（準點度高・推薦）</span>
+                        <ol>
+                            <li>
+                                於 Trenord App 或車站售票機購買 <code>Milano Centrale</code> ➔
+                                <code>Malpensa Aeroporto</code> 的 <strong>Malpensa Express</strong> 車票（車程約 51
+                                分鐘，通常自 1 號或 2 號月台發車）。
+                            </li>
+                            <li>
+                                <strong>建議搭乘車次</strong>：為確保 08:00 前抵達機場，建議搭乘
+                                <strong>06:26 或 06:43 左右</strong> 發車的 Malpensa Express（約 07:17–07:34 抵達
+                                MXP；若需排隊辦理退稅海關章，建議搭 <strong>06:00–06:26</strong> 班次）。
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="transport-sub">
+                        <span class="transport-sub-title">② 機場巴士方案（中央車站前搭乘）</span>
+                        <ol>
+                            <li>
+                                自 Hotel Berna 步行至米蘭中央車站旁機場巴士乘車區（如 Autostradale / Terravision /
+                                FlixBus），搭乘往 <code>Malpensa Aeroporto</code> 巴士（車程約 50–60 分鐘）。
+                            </li>
+                            <li>
+                                <strong>建議搭乘車次</strong>：建議搭乘
+                                <strong>06:15–06:45 左右</strong> 發車的機場巴士，可於約 07:10–07:45 抵達機場，符合
+                                08:00 到場（起飛前 3 小時）要求。
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="section-block sec-food">
+                    <span class="sec-label">🍽️ 在地平價美食</span>
+                    <p>
+                        建議前一晚在中央車站附近買好隔天早餐麵包或咖啡，或於機場航廈內快速用餐；機上與台北轉機銜接曼谷期間注意補充水分。
+                    </p>
+                </div>
+                <div class="section-block sec-weather">
+                    <span class="sec-label">🌦️ 天氣備案</span>
+                    <p>冬季清晨前往機場請留意氣溫與路況，寧可提早抵達機場候機，也不要壓線趕車。</p>
+                </div>
+                <div class="section-block sec-safety">
+                    <span class="sec-label">🛡️ 治安與作息提醒</span>
+                    <p>
+                        清晨（05:45–06:15
+                        左右）離開飯店前往車站時兩人結伴走大路，護照、退稅單據、錢包與隨身物品隨身攜帶不離身。
+                    </p>
+                </div>
+            </article>
+
+            <!-- DAY 10: 2027/02/20 -->
+            <article id="d0220" class="day-card">
+                <div class="day-header">
+                    <div class="day-date">2027/02/20（六）</div>
+                    <div class="day-title">抵達曼谷（BKK）➔ 入住 Noursabah Boutique Bed Bangkok ➔ 舊城文化慢遊</div>
+                    <div class="day-sub">
+                        BR096 抵台轉 BR075（07:40 TPE T2 ➔ 10:45
+                        BKK），入住拉差貼威區精品旅宿，下午走訪曼谷歷史地標與舒適室內休憩。
+                    </div>
+                </div>
+
+                <div class="spots-section">
+                    <div class="spots-heading">📍 曼谷核心景點導覽與地圖</div>
+                    <div class="spot-grid">
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">泰國皇室歷史地標</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Grand_Palace_Bangkok_02.jpg/800px-Grand_Palace_Bangkok_02.jpg"
+                                    alt="曼谷大皇宮"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">曼谷大皇宮 &amp; 玉佛寺</h3>
+                                    <span class="spot-en">The Grand Palace &amp; Wat Phra Kaew</span>
+                                    <p class="spot-desc">
+                                        自 1782
+                                        年曼谷王朝建立以來歷代國王居住與舉行重要儀式的建築群，金碧輝煌的泰式尖頂、琉璃瓦與細膩壁畫展現暹羅工藝巔峰，寺內供奉珍貴的翡翠玉佛。
+                                    </p>
+                                    <div class="spot-tip">
+                                        💡
+                                        需遵守服裝規定（勿穿無袖背心、短褲/破洞褲或拖鞋），下午氣溫較高請注意防曬與補水。
+                                    </div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=The+Grand+Palace+Bangkok"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（曼谷大皇宮）</a
+                                >
+                            </div>
+                        </div>
+
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">涅槃臥佛 · 泰式按摩發源</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Wat_Pho_Reclining_Buddha_Bangkok.jpg/800px-Wat_Pho_Reclining_Buddha_Bangkok.jpg"
+                                    alt="臥佛寺"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">臥佛寺</h3>
+                                    <span class="spot-en">Wat Pho (Temple of the Reclining Buddha)</span>
+                                    <p class="spot-desc">
+                                        曼谷最古老且規模最大的佛寺之一，殿內供奉長達 46 公尺、高 15
+                                        公尺的鍍金臥佛，腳底鑲嵌 108
+                                        尊珍珠母貝吉祥圖案；寺內亦是傳統泰式按摩的發源與教學中心。
+                                    </p>
+                                    <div class="spot-tip">
+                                        💡 距離大皇宮步行約 10 分鐘，逛完後可安排室內冷氣按摩放鬆雙腳。
+                                    </div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Wat+Pho+Bangkok"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（臥佛寺）</a
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-block sec-rail">
+                    <span class="sec-label">🚄 航班銜接與市區移動動線</span>
+                    <ol>
+                        <li>
+                            搭乘 <strong>BR075</strong> 於 <strong>07:40</strong> 自 TPE T2 起飛，<strong>10:45</strong>
+                            抵達曼谷蘇凡納布米機場（BKK，當地時間）。
+                        </li>
+                        <li>
+                            完成入境與領取行李後，前往 BKK 地下樓層搭乘
+                            <strong>Airport Rail Link（機場捷運）</strong> 往 <code>Phaya Thai</code> 方向，再轉乘 BTS
+                            輕軌或步行前往位於拉差貼威區（Ratchathewi）的
+                            <strong>Noursabah Boutique Bed Bangkok</strong>（164 Phetchaburi 7
+                            Alley）寄放行李或辦理入住。
+                        </li>
+                        <li>
+                            下午可搭 BTS 輕軌至 Saphan Taksin
+                            站轉乘渡船前往大皇宮／臥佛寺一帶（或視體力安排市區景點與冷氣百貨/咖啡館休息）。
+                        </li>
+                    </ol>
+                </div>
+                <div class="section-block sec-food">
+                    <span class="sec-label">🍽️ 曼谷美食與冷氣用餐提醒</span>
+                    <p>
+                        曼谷白天氣溫高，建議優先選擇<strong>有冷氣的室內餐廳、百貨美食街或餐館</strong>用餐，避免長時間曝曬或久候。
+                    </p>
+                </div>
+                <div class="section-block sec-weather">
+                    <span class="sec-label">🌦️ 天氣備案</span>
+                    <p>
+                        若遇午後陣雨或豔陽高照，改逛 Siam Paragon / CentralWorld
+                        等大型室內商場或文化藝術中心，輕鬆調整節奏。
+                    </p>
+                </div>
+                <div class="section-block sec-safety">
+                    <span class="sec-label">🛡️ 治安與作息提醒</span>
+                    <p>
+                        熱門景點與渡船碼頭人潮較多，隨身包放前方並注意財物；搭車建議使用正規交通或叫車平台，晚間回旅宿休息保留體力。
+                    </p>
+                </div>
+            </article>
+
+            <!-- DAY 11: 2027/02/21 -->
+            <article id="d0221" class="day-card">
+                <div class="day-header">
+                    <div class="day-date">2027/02/21（日）</div>
+                    <div class="day-title">曼谷市區慢旅 ➔ 深夜前往 BKK 機場準備返台</div>
+                    <div class="day-sub">
+                        以 Noursabah Boutique Bed Bangkok 為據點輕鬆逛街、吃美食與按摩，晚間返回旅宿取行李並前往機場搭
+                        BR206。
+                    </div>
+                </div>
+
+                <div class="spots-section">
+                    <div class="spots-heading">📍 當日推薦動線與地圖</div>
+                    <div class="spot-grid">
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">市中心冷氣商圈</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/CentralWorld_Bangkok.jpg/800px-CentralWorld_Bangkok.jpg"
+                                    alt="曼谷市中心商圈"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">暹羅商圈 &amp; 四面佛周邊</h3>
+                                    <span class="spot-en">Siam &amp; Ratchaprasong</span>
+                                    <p class="spot-desc">
+                                        距離拉差貼威區僅約 1–2 站 BTS
+                                        輕軌距離，匯集各大百貨、伴手禮超市、泰式料理餐廳與室內休憩空間，是採買伴手禮與避暑最便利的一站式區域。
+                                    </p>
+                                    <div class="spot-tip">
+                                        💡 下午可先回 Noursabah Boutique Bed Bangkok 小憩或沖澡後再出門。
+                                    </div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Noursabah+Boutique+Bed+Bangkok"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（Noursabah 旅宿）</a
+                                >
+                            </div>
+                        </div>
+
+                        <div class="spot-card">
+                            <div class="spot-img-wrap">
+                                <span class="spot-badge">返台出發機場</span>
+                                <img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Suvarnabhumi_Airport_Bangkok.jpg/800px-Suvarnabhumi_Airport_Bangkok.jpg"
+                                    alt="曼谷素萬那普機場"
+                                    loading="lazy"
+                                    onerror="this.style.display = 'none'"
+                                />
+                            </div>
+                            <div class="spot-body">
+                                <div>
+                                    <h3 class="spot-title">曼谷素萬那普機場（BKK）</h3>
+                                    <span class="spot-en">Suvarnabhumi Airport</span>
+                                    <p class="spot-desc">
+                                        搭乘 <strong>BR206</strong> 於
+                                        <strong>2/22 02:15</strong> 起飛返回台北；依回程預留 3 小時需求，<strong
+                                            >建議於 2/21 23:00–23:15 左右抵達 BKK 機場</strong
+                                        >辦理退稅與報到。
+                                    </p>
+                                    <div class="spot-tip">
+                                        💡 建議約 21:30–22:00 自旅宿出發前往機場，避免深夜叫車或搭車延誤。
+                                    </div>
+                                </div>
+                                <a
+                                    class="map-btn"
+                                    href="https://www.google.com/maps/search/?api=1&query=Suvarnabhumi+Airport+Bangkok"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >📍 開啟 Google Maps（素萬那普機場）</a
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-block sec-rail">
+                    <span class="sec-label">🚄 交通與前往機場動線</span>
+                    <ol>
+                        <li>
+                            白天以 BTS 輕軌與步行為主，自
+                            <strong>Noursabah Boutique Bed Bangkok</strong> 往返市區景點皆相當方便。
+                        </li>
+                        <li>
+                            BR206 航班為 <strong>2/22 02:15 起飛</strong>，預留 3 小時需於
+                            <strong>2/21 23:15 前抵達 BKK 機場</strong>；建議於
+                            <strong>21:30–22:00 左右</strong> 自旅宿搭 Airport Rail Link（至 24:00 營運）或預約車輛前往
+                            BKK 機場。
+                        </li>
+                    </ol>
+                </div>
+                <div class="section-block sec-food">
+                    <span class="sec-label">🍽️ 在地平價美食</span>
+                    <p>
+                        晚餐建議於市區冷氣餐廳或百貨美食街用餐，並可順便採買零食伴手禮；前往機場前可備妥機上或候機點心。
+                    </p>
+                </div>
+                <div class="section-block sec-weather">
+                    <span class="sec-label">🌦️ 天氣備案</span>
+                    <p>全程以室內商場與大眾運輸為主，不受天候影響，保留體力應付凌晨航班。</p>
+                </div>
+                <div class="section-block sec-safety">
+                    <span class="sec-label">🛡️ 治安與作息提醒</span>
+                    <p>
+                        深夜前往機場請兩人同行，護照、機票、退稅單與貴重物品隨身攜帶，抵達航廈後先確認長榮航空報到櫃台位置。
+                    </p>
+                </div>
+            </article>
+
+            <!-- DAY 12: 2027/02/22 -->
+            <article id="d0222" class="day-card">
+                <div class="day-header">
+                    <div class="day-date">2027/02/22（一）</div>
+                    <div class="day-title">曼谷起飛（BR206）➔ 抵達台北桃園機場（TPE T2）</div>
+                    <div class="day-sub">
+                        凌晨 02:15 自曼谷起飛，06:50 平安抵達桃園國際機場第二航廈，圓滿結束義瑞＋曼谷旅程。
+                    </div>
+                </div>
+
+                <div class="section-block sec-rail">
+                    <span class="sec-label">✈️ 返台航班資訊</span>
+                    <ol>
+                        <li>
+                            搭乘 <strong>長榮航空 BR206</strong>，於 <strong>02:15</strong> 自
+                            <strong>曼谷素萬那普機場（BKK）</strong> 起飛（當地時間）。
+                        </li>
+                        <li>
+                            預計於台灣當地時間 <strong>06:50</strong> 抵達
+                            <strong>桃園國際機場第二航廈（TPE T2）</strong>。
+                        </li>
+                        <li>完成入境查驗與領取行李後，即可搭機場捷運或接駁返家休息。</li>
+                    </ol>
+                </div>
+                <div class="section-block sec-food">
+                    <span class="sec-label">🍽️ 返抵家門提醒</span>
+                    <p>經過長途旅程與時區轉換，返台初期建議清淡飲食、多喝水並適度補眠調整作息。</p>
+                </div>
+                <div class="section-block sec-safety">
+                    <span class="sec-label">🛡️ 返台通關提醒</span>
+                    <p>入境台灣前請留意攜帶物品與免稅額度規定，走一般通道或自動通關皆請確認印章與行李領取完整。</p>
+                </div>
+            </article>
+
+            <section id="links" class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>類別</th>
+                            <th>網站名稱</th>
+                            <th>連結</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>航空公司</td>
+                            <td>長榮航空 EVA Air 官網</td>
+                            <td>
+                                <a href="https://www.evaair.com/" target="_blank" rel="noopener"
+                                    >https://www.evaair.com/</a
+                                >
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>義大利鐵路</td>
+                            <td>Trenord 官網</td>
+                            <td>
+                                <a href="https://www.trenord.it/" target="_blank" rel="noopener"
+                                    >https://www.trenord.it/</a
+                                >
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>義大利鐵路</td>
+                            <td>Trenitalia 官網</td>
+                            <td>
+                                <a href="https://www.trenitalia.com/" target="_blank" rel="noopener"
+                                    >https://www.trenitalia.com/</a
+                                >
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>瑞士鐵路</td>
+                            <td>SBB 瑞士國鐵官網</td>
+                            <td>
+                                <a href="https://www.sbb.ch/en" target="_blank" rel="noopener">https://www.sbb.ch/en</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>策馬特登山火車</td>
+                            <td>Gornergrat Bahn</td>
+                            <td>
+                                <a href="https://www.gornergrat.ch/" target="_blank" rel="noopener"
+                                    >https://www.gornergrat.ch/</a
+                                >
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>策馬特雪場與纜車</td>
+                            <td>Matterhorn Paradise</td>
+                            <td>
+                                <a href="https://www.matterhornparadise.ch/en" target="_blank" rel="noopener"
+                                    >https://www.matterhornparadise.ch/en</a
+                                >
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>雪具租借</td>
+                            <td>FLEXRENT</td>
+                            <td>
+                                <a href="https://www.flexrent.ch/" target="_blank" rel="noopener"
+                                    >https://www.flexrent.ch/</a
+                                >
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>雪具租借</td>
+                            <td>Bayard Sport</td>
+                            <td>
+                                <a href="https://www.bayardsport.ch/" target="_blank" rel="noopener"
+                                    >https://www.bayardsport.ch/</a
+                                >
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>米蘭景點預約</td>
+                            <td>《最後的晚餐》官方售票</td>
+                            <td>
+                                <a href="https://cenacolovinciano.vivaticket.it/" target="_blank" rel="noopener"
+                                    >https://cenacolovinciano.vivaticket.it/</a
+                                >
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>曼谷住宿</td>
+                            <td>Noursabah Boutique Bed Bangkok</td>
+                            <td>
+                                <a href="https://www.noursabahbangkok.com/" target="_blank" rel="noopener"
+                                    >https://www.noursabahbangkok.com/</a
+                                >
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <p class="footer-note">2027 義瑞冬季鐵道慢旅＋曼谷延伸指南｜祝兩位旅途順心、雪況美好、平安愉快</p>
         </div>
-      </div>
-
-      <div class="section-block sec-rail">
-        <span class="sec-label">🚄 鐵路與移動動線</span>
-        <ol>
-          <li>於馬爾彭薩機場（MXP）依 <code>Trains</code> 指標步行至 T1 地下一樓車站（T2 搭免費接駁車至 T1），購買 <code>Malpensa Aeroporto T1</code> ➔ <code>Bergamo</code> 車票。</li>
-          <li>搭 <strong>Malpensa Express</strong> 往 <code>Milano Centrale</code>（約 50 分鐘），站內轉乘 <strong>Trenord 區間車（R）</strong> 往 <code>Bergamo</code>（約 50 分鐘）。</li>
-          <li>出 Bergamo 車站沿站前大道步行約 5 分鐘至 <strong>Hotel Mercure Bergamo Palazzo Dolci</strong> 寄放行李。</li>
-          <li>步行約 15–20 分鐘至下城纜車站（Stazione Funicolare Città Bassa），購票搭纜車上上城區，回程視體力散步下山逛下城區。</li>
-        </ol>
-      </div>
-      <div class="section-block sec-food">
-        <span class="sec-label">🍽️ 在地平價美食</span>
-        <ul>
-          <li><strong>Il Fornaio（上城區）</strong>：方形披薩（Pizza al taglio）與玉米糕（Polenta），約 €4–6。</li>
-          <li><strong>Pasticceria Cavour 1880（上城區）</strong>：百年老店，必試發源於此的「鳥巢蛋糕 Polenta e Osei」，單顆約 €4。</li>
-        </ul>
-      </div>
-      <div class="section-block sec-weather">
-        <span class="sec-label">🌦️ 天氣備案</span>
-        <p>若下雨或起霧，改逛下城區拱廊街（Sentierone）喝咖啡，或前往 <strong>GAMeC 現代美術館</strong>室內避雨。</p>
-      </div>
-      <div class="section-block sec-safety">
-        <span class="sec-label">🛡️ 治安與作息提醒</span>
-        <p>火車上行李放視線範圍內、隨身包背胸前；<strong>建議 18:30–19:00 前完成晚餐並回飯店</strong>，天黑後（約 17:30–18:00 後）避免走偏僻小巷。</p>
-      </div>
-    </article>
-
-    <!-- DAY 2: 2027/02/12 -->
-    <article id="d0212" class="day-card">
-      <div class="day-header">
-        <div class="day-date">2027/02/12（五）</div>
-        <div class="day-title">維羅納（Verona）輕裝一日遊</div>
-        <div class="day-sub">核心亮點：維洛納圓形競技場（Arena di Verona）、老城堡（Castelvecchio）；順路經過香草廣場與茱麗葉之家外圍拍照。</div>
-      </div>
-
-      <div class="spots-section">
-        <div class="spots-heading">📍 當日景點深度導覽與地圖</div>
-        <div class="spot-grid">
-          <div class="spot-card">
-            <div class="spot-img-wrap">
-              <span class="spot-badge">古羅馬遺跡</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Arena_di_Verona_-_2019.jpg/800px-Arena_di_Verona_-_2019.jpg" alt="維洛納圓形競技場" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="spot-body">
-              <div>
-                <h3 class="spot-title">維洛納圓形競技場</h3>
-                <span class="spot-en">Arena di Verona</span>
-                <p class="spot-desc">建於西元 1 世紀（比羅馬競技場更早），是現存保存最完好的古羅馬圓形劇場之一。粉紅色大理石外牆在冬日陽光下格外溫潤，內部至今仍每年舉辦世界級歌劇節。</p>
-                <div class="spot-tip">💡 位於布拉廣場（Piazza Bra）旁，可購票入內登高俯瞰整座古城屋頂。</div>
-              </div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Arena+di+Verona" target="_blank" rel="noopener">📍 開啟 Google Maps（圓形競技場）</a>
-            </div>
-          </div>
-
-          <div class="spot-card">
-            <div class="spot-img-wrap">
-              <span class="spot-badge">紅磚水岸要塞</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Verona_-_Castelvecchio_and_Ponte_Scaligero.jpg/800px-Verona_-_Castelvecchio_and_Ponte_Scaligero.jpg" alt="老城堡與斯卡利傑羅橋" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="spot-body">
-              <div>
-                <h3 class="spot-title">老城堡 &amp; 斯卡利傑羅橋</h3>
-                <span class="spot-en">Castelvecchio &amp; Ponte Scaligero</span>
-                <p class="spot-desc">14 世紀統治維羅納的斯卡利傑家族所建的紅磚防禦城堡，橫跨阿迪傑河的鋸齒狀紅磚廊橋極具中世紀氣勢。館內由大師 Carlo Scarpa 改建的美術館典藏豐富，也是極佳的室內避寒去處。</p>
-                <div class="spot-tip">💡 走上 Ponte Scaligero 紅磚橋吹風看河景完全免費，拍照視野極佳。</div>
-              </div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Castelvecchio+Verona" target="_blank" rel="noopener">📍 開啟 Google Maps（老城堡）</a>
-            </div>
-          </div>
-
-          <div class="spot-card">
-            <div class="spot-img-wrap">
-              <span class="spot-badge">文藝復興市集廣場</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Piazza_delle_Erbe_%28Verona%29.jpg/800px-Piazza_delle_Erbe_%28Verona%29.jpg" alt="香草廣場" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="spot-body">
-              <div>
-                <h3 class="spot-title">香草廣場</h3>
-                <span class="spot-en">Piazza delle Erbe</span>
-                <p class="spot-desc">自古羅馬時代起便是維羅納的政治與商業中心，四周環繞繪有濕壁畫的馬贊蒂宮、巴洛克式馬費宮與 84 公尺高的朗貝爾蒂塔，廣場中央有歷史悠久的維羅納聖母噴泉。</p>
-                <div class="spot-tip">💡 廣場周邊聚集許多地道小餐館，適合中午在此覓食休憩。</div>
-              </div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Piazza+delle+Erbe+Verona" target="_blank" rel="noopener">📍 開啟 Google Maps（香草廣場）</a>
-            </div>
-          </div>
-
-          <div class="spot-card">
-            <div class="spot-img-wrap">
-              <span class="spot-badge">文學朝聖地標</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Casa_di_Giulietta_-_Verona.jpg/800px-Casa_di_Giulietta_-_Verona.jpg" alt="茱麗葉之家" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="spot-body">
-              <div>
-                <h3 class="spot-title">茱麗葉之家（外圍巡禮）</h3>
-                <span class="spot-en">Casa di Giulietta</span>
-                <p class="spot-desc">莎士比亞筆下《羅密歐與茱麗葉》的靈感地標，擁有 13 世紀哥德式磚造建築與著名的石雕陽台。因中庭人潮較多，建議在外圍或中庭快速打卡留念即可，把時間留給古城散步。</p>
-                <div class="spot-tip">💡 入口拱廊人潮擁擠時務必留意隨身背包與口袋財物。</div>
-              </div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Casa+di+Giulietta+Verona" target="_blank" rel="noopener">📍 開啟 Google Maps（茱麗葉之家）</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section-block sec-rail">
-        <span class="sec-label">🚄 鐵路與移動動線</span>
-        <ol>
-          <li>自飯店步行 5 分鐘至 Bergamo 車站，搭 Trenitalia 火車經 Brescia 轉乘至 <code>Verona Porta Nuova</code>（約 1 小時 30 分～1 小時 50 分）。</li>
-          <li>出 Verona Porta Nuova 車站沿 Corso Porta Nuova 步行約 15–20 分鐘平路直達布拉廣場（圓形競技場），再步行約 10 分鐘至老城堡。</li>
-        </ol>
-      </div>
-      <div class="section-block sec-food">
-        <span class="sec-label">🍽️ 在地平價美食</span>
-        <ul>
-          <li><strong>La Bottega della Gina</strong>：香草廣場旁手工義大利麵小店，現煮麵食約 €8–11。</li>
-          <li><strong>Osteria Caffè Monte Baldo</strong>：威尼斯風味小點（Cicchetti，每份約 €2.5–4）配當地紅酒。</li>
-        </ul>
-      </div>
-      <div class="section-block sec-weather">
-        <span class="sec-label">🌦️ 天氣備案</span>
-        <p>遇冬雨可改進 <strong>老城堡博物館（Castelvecchio Museum）</strong>室內參觀，或於香草廣場旁咖啡館休息。</p>
-      </div>
-      <div class="section-block sec-safety">
-        <span class="sec-label">🛡️ 治安與作息提醒</span>
-        <p>廣場與車站人潮多，對搭訕、遞手環或問路者保持距離並快步離開；<strong>建議 17:30 左右搭火車返回貝爾加莫</strong>用餐。</p>
-      </div>
-    </article>
-
-    <!-- DAY 3: 2027/02/13 -->
-    <article id="d0213" class="day-card">
-      <div class="day-header">
-        <div class="day-date">2027/02/13（六）</div>
-        <div class="day-title">貝爾加莫 ➔ 蒂拉諾 ➔ 聖莫里茲（St. Moritz）</div>
-        <div class="day-sub">核心亮點：搭伯連納一般區間車（世界遺產鐵道、自由換窗拍照）+ 聖莫里茲湖畔冰湖雪景散步。</div>
-      </div>
-
-      <div class="spots-section">
-        <div class="spots-heading">📍 當日景點深度導覽與地圖</div>
-        <div class="spot-grid">
-          <div class="spot-card">
-            <div class="spot-img-wrap">
-              <span class="spot-badge">世界遺產景觀鐵道</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Brusio_spiral_viaduct_2018.jpg/800px-Brusio_spiral_viaduct_2018.jpg" alt="伯連納鐵道與布魯西奧螺旋高架橋" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="spot-body">
-              <div>
-                <h3 class="spot-title">伯連納鐵道（一般區間車體驗）</h3>
-                <span class="spot-en">Bernina Railway · Brusio &amp; Ospizio Bernina</span>
-                <p class="spot-desc">列名 UNESCO 世界遺產的雷蒂亞鐵路（RhB）經典路線。火車不靠齒軌便攀升至海拔 2,253 公尺的伯連納山口，沿途經過著名的 360 度「布魯西奧螺旋石拱橋」、冰川湖 Lago Bianco 與莫特拉奇冰川前緣。</p>
-                <div class="spot-tip">💡 搭乘紅色一般區間車不需訂位費，且車窗可拉下拍攝無反光雪景大片！</div>
-              </div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Brusio+Spiral+Viaduct+Switzerland" target="_blank" rel="noopener">📍 開啟 Google Maps（布魯西奧螺旋橋）</a>
-            </div>
-          </div>
-
-          <div class="spot-card">
-            <div class="spot-img-wrap">
-              <span class="spot-badge">阿爾卑斯奢華雪鎮</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/St._Moritz_in_winter.jpg/800px-St._Moritz_in_winter.jpg" alt="聖莫里茲湖冬季雪景" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="spot-body">
-              <div>
-                <h3 class="spot-title">聖莫里茲湖 &amp; 恩加丁山谷</h3>
-                <span class="spot-en">Lake St. Moritz (Lej da San Murezzan)</span>
-                <p class="spot-desc">兩度舉辦冬季奧運的瑞士傳奇度假勝地，海拔 1,822 公尺。每年 2 月聖莫里茲湖面完全結冰並覆蓋厚雪，化身為著名的「白草地（White Turf）」冰上賽馬與雪地馬球舞台，環湖步道平整好走。</p>
-                <div class="spot-tip">💡 飯店 Waldhaus am See 就在湖畔，推開窗即享絕美雪湖風光。</div>
-              </div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Lake+St.+Moritz+Switzerland" target="_blank" rel="noopener">📍 開啟 Google Maps（聖莫里茲湖）</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section-block sec-rail">
-        <span class="sec-label">🚄 鐵路與移動動線</span>
-        <ol>
-          <li>建議搭清晨（約 07:00–07:30）Trenord 區間車從 Bergamo 至 <code>Lecco</code>（約 40 分鐘），站內換乘往 <code>Tirano</code> 的區間車（約 1 小時 30 分）。</li>
-          <li>抵達 Tirano 站後，出站<strong>左轉走約 50 公尺</strong>即為瑞士 RhB 車站。</li>
-          <li>持當日 Saver Day Pass 直接上瑞士<strong>紅色一般區間車（Regio / IR）</strong>往 <code>St. Moritz</code>（約 2 小時 15 分）。</li>
-          <li>出 St. Moritz 車站沿湖畔步道步行約 8–10 分鐘（或請飯店接駁）前往 <strong>Hotel Restaurant Waldhaus am See</strong>。</li>
-        </ol>
-      </div>
-      <div class="section-block sec-food">
-        <span class="sec-label">🍽️ 在地平價美食</span>
-        <ul>
-          <li><strong>Cafe Hanselmann（聖莫里茲市中心）</strong>：恩加丁堅果塔配熱巧克力約 CHF 8–12。</li>
-          <li><strong>Coop 超市餐廳（車站附近）</strong>：現烤雞腿、義大利麵等自助熱食，約 CHF 12–16。</li>
-        </ul>
-      </div>
-      <div class="section-block sec-weather">
-        <span class="sec-label">🌦️ 天氣備案</span>
-        <p>2 月湖面多結冰覆雪，若遇大風雪不宜久走，改搭車站旁室內手扶梯上 Dorf 市中心逛街或看室內展館。</p>
-      </div>
-      <div class="section-block sec-safety">
-        <span class="sec-label">🛡️ 治安與作息提醒</span>
-        <p>清晨在 Bergamo 月台留意隨身物品；入瑞士治安佳，但<strong>17:00 天黑後氣溫驟降且湖邊光線較少，避免晚間單獨走到偏僻湖畔</strong>，建議 18:30 前安頓並於明亮處用餐。</p>
-      </div>
-    </article>
-
-    <!-- DAY 4: 2027/02/14 -->
-    <article id="d0214" class="day-card">
-      <div class="day-header">
-        <div class="day-date">2027/02/14（日）</div>
-        <div class="day-title">聖莫里茲 ➔ 策馬特（Zermatt）</div>
-        <div class="day-sub">核心亮點：搭一般區間車橫越冰河列車黃金路線（蘭德瓦薩高架橋、萊茵峽谷、上阿爾卑斯山口），傍晚入住無車山城策馬特。</div>
-      </div>
-
-      <div class="spots-section">
-        <div class="spots-heading">📍 當日景點深度導覽與地圖</div>
-        <div class="spot-grid">
-          <div class="spot-card">
-            <div class="spot-img-wrap">
-              <span class="spot-badge">阿爾卑斯工程奇蹟</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Landwasser_Viaduct_2015.jpg/800px-Landwasser_Viaduct_2015.jpg" alt="蘭德瓦薩高架橋" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="spot-body">
-              <div>
-                <h3 class="spot-title">蘭德瓦薩高架橋 &amp; 萊茵峽谷</h3>
-                <span class="spot-en">Landwasser Viaduct &amp; Ruinaulta</span>
-                <p class="spot-desc">冰河列車路線最經典的兩大奇觀：火車在 65 公尺高的弧形石灰岩高架橋上飛馳後直接鑽入垂直峭壁隧道；隨後穿越素有「瑞士大峽谷」之稱的萊茵峽谷（Ruinaulta），冬日白雪覆蓋石灰岩壁與碧綠河水，宛如水墨畫。</p>
-                <div class="spot-tip">💡 離開 Filisur 站後約 2 分鐘即經過蘭德瓦薩高架橋，請提前準備相機！</div>
-              </div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Landwasser+Viaduct+Switzerland" target="_blank" rel="noopener">📍 開啟 Google Maps（蘭德瓦薩高架橋）</a>
-            </div>
-          </div>
-
-          <div class="spot-card">
-            <div class="spot-img-wrap">
-              <span class="spot-badge">環保無車山城</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Zermatt_and_Matterhorn_in_winter.jpg/800px-Zermatt_and_Matterhorn_in_winter.jpg" alt="策馬特班霍夫大街與馬特洪峰" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="spot-body">
-              <div>
-                <h3 class="spot-title">策馬特小鎮 &amp; 班霍夫大街</h3>
-                <span class="spot-en">Zermatt &amp; Bahnhofstrasse</span>
-                <p class="spot-desc">坐落於馬特洪峰腳下的純淨無車小鎮，鎮內禁止燃油車通行，僅見小巧電動車與馬車穿梭。主街 Bahnhofstrasse 兩旁林立傳統木造建築、戶外裝備店、巧克力工坊與溫馨餐廳，夜晚燈火溫暖迷人。</p>
-                <div class="spot-tip">💡 傍晚抵達後可先在主街採買隔日補給並感受阿爾卑斯雪夜氛圍。</div>
-              </div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Bahnhofstrasse+Zermatt" target="_blank" rel="noopener">📍 開啟 Google Maps（策馬特主街）</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section-block sec-rail">
-        <span class="sec-label">🚄 鐵路與移動動線</span>
-        <ol>
-          <li>持當日 Saver Day Pass 自 St. Moritz 出發，依 SBB App 轉乘指示前往 <code>Zermatt</code>（經 Chur/Filisur、Disentis/Mustér、Andermatt 搭 MGB 齒軌火車，再於 Visp/Brig 轉車，全程約 7.5–8 小時）。</li>
-          <li>策馬特為無車小鎮，出站步行約 8–10 分鐘至 Sunnegga 纜車站旁民宿（若積雪拖大行李可搭電動計程車 E-Taxi 約 CHF 15–20）。</li>
-        </ol>
-      </div>
-      <div class="section-block sec-food">
-        <span class="sec-label">🍽️ 在地平價美食</span>
-        <ul>
-          <li><strong>Fuchs Bakery（策馬特主街）</strong>：鹹派、三明治與麵包約 CHF 6–10，也可買作隔天午餐。</li>
-          <li><strong>Grampi's（主街）</strong>：窯烤披薩與義大利麵約 CHF 20–26。</li>
-        </ul>
-      </div>
-      <div class="section-block sec-weather">
-        <span class="sec-label">🌦️ 天氣備案</span>
-        <p>全程以鐵路移動為主，若遇高山暴雪請隨時留意 SBB App 即時路況與轉乘通知。</p>
-      </div>
-      <div class="section-block sec-safety">
-        <span class="sec-label">🛡️ 治安與作息提醒</span>
-        <p>策馬特治安良好，但冬季夜晚路面易有積雪或暗冰，走路請放慢腳步、穿防滑鞋；建議約 17:30–18:30 抵達，晚餐後 21:00–22:00 回民宿休息。</p>
-      </div>
-    </article>
-
-    <!-- DAY 5: 2027/02/15 -->
-    <article id="d0215" class="day-card">
-      <div class="day-header">
-        <div class="day-date">2027/02/15（一）</div>
-        <div class="day-title">策馬特：雙峰精華觀光（高納葛拉特 + 冰川天堂）</div>
-        <div class="day-sub">核心亮點：高納葛拉特（Gornergrat）眺望馬特洪峰與冰河群 + 冰川天堂（Matterhorn Glacier Paradise）與千年冰宮 + 瓦萊州老街。</div>
-      </div>
-
-      <div class="spots-section">
-        <div class="spots-heading">📍 當日景點深度導覽與地圖</div>
-        <div class="spot-grid">
-          <div class="spot-card">
-            <div class="spot-img-wrap">
-              <span class="spot-badge">海拔 3,089m · 黃金觀景台</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Gornergrat_and_Matterhorn.jpg/800px-Gornergrat_and_Matterhorn.jpg" alt="高納葛拉特觀景台與馬特洪峰" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="spot-body">
-              <div>
-                <h3 class="spot-title">高納葛拉特觀景台</h3>
-                <span class="spot-en">Gornergrat (3,089m)</span>
-                <p class="spot-desc">搭乘歐洲海拔最高的露天齒軌火車直達 3,089 公尺觀景台，眼前是 29 座海拔超過 4,000 公尺的雄偉雪峰與瑞士第二大冰河「高納冰河（Gornergletscher）」，能以最經典的角度飽覽馬特洪峰金字塔全貌。</p>
-                <div class="spot-tip">💡 上山請坐火車行進方向「右側」，上午順光拍攝馬特洪峰最清晰！</div>
-              </div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Gornergrat+Zermatt" target="_blank" rel="noopener">📍 開啟 Google Maps（高納葛拉特）</a>
-            </div>
-          </div>
-
-          <div class="spot-card">
-            <div class="spot-img-wrap">
-              <span class="spot-badge">海拔 3,883m · 歐洲最高纜車站</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Klein_Matterhorn_Glacier_Palace.jpg/800px-Klein_Matterhorn_Glacier_Palace.jpg" alt="馬特洪峰冰川天堂與冰宮" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="spot-body">
-              <div>
-                <h3 class="spot-title">馬特洪峰冰川天堂 &amp; 冰宮</h3>
-                <span class="spot-en">Matterhorn Glacier Paradise (3,883m)</span>
-                <p class="spot-desc">搭乘高空纜車登上歐洲最高觀景台（3,883 公尺），360 度環視瑞士、義大利與法國境內共 38 座阿爾卑斯巨峰；並可搭乘電梯深入冰河下方 15 公尺的「天然冰宮（Glacier Palace）」，欣賞晶瑩剔透的冰雕與冰裂隙。</p>
-                <div class="spot-tip">💡 海拔近 3,900 公尺氣溫極低且空氣稀薄，放慢步伐、注意保暖與防曬。</div>
-              </div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Matterhorn+Glacier+Paradise+Zermatt" target="_blank" rel="noopener">📍 開啟 Google Maps（冰川天堂）</a>
-            </div>
-          </div>
-
-          <div class="spot-card full-span">
-            <div class="spot-img-wrap">
-              <span class="spot-badge">16 世紀百年木屋聚落</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Hinterdorfstrasse_Zermatt.jpg/800px-Hinterdorfstrasse_Zermatt.jpg" alt="策馬特瓦萊州老街" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="spot-body">
-              <div>
-                <h3 class="spot-title">策馬特老街（瓦萊州古木屋區）</h3>
-                <span class="spot-en">Hinterdorfstrasse</span>
-                <p class="spot-desc">隱身於主街旁的歷史巷弄，保留了超過 30 棟建於 16 至 18 世紀的傳統落葉松木穀倉與住宅。屋腳下方獨特的「圓盤形石板（Mäuseplatten）」設計，是古人用來防止老鼠爬入糧倉的智慧結晶，積雪時格外如童話村落。</p>
-                <div class="spot-tip">💡 中午下山用餐後順路散步 10 分鐘即可逛完，緊鄰教區教堂（St. Mauritius）。</div>
-              </div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Hinterdorfstrasse+Zermatt" target="_blank" rel="noopener">📍 開啟 Google Maps（策馬特老街）</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section-block sec-rail">
-        <span class="sec-label">🚄 登山鐵路與纜車動線</span>
-        <ol>
-          <li><strong>上午（約 08:30–12:00）高納葛拉特</strong>：步行約 8 分鐘至策馬特車站對面 <a href="https://www.gornergrat.ch/" target="_blank" rel="noopener">Gornergrat Bahn</a> 搭齒軌火車上山（約 33 分鐘，坐右側看馬特洪峰），清晨順光拍照後約 11:30 下山。</li>
-          <li><strong>中午（約 12:15–13:30）</strong>：回主街簡餐並逛老街（Hinterdorf）。</li>
-          <li><strong>下午（約 13:30–16:30）冰川天堂</strong>：步行約 12–15 分鐘至南端 Matterhorn Express 纜車站，搭纜車上山並參觀海拔 3,883 公尺觀景台與室內冰宮。</li>
-          <li><strong>傍晚（約 16:30–17:30）</strong>：下山後先至雪具店試穿明日雪鞋與雪板並寄放店內。</li>
-        </ol>
-      </div>
-      <div class="section-block sec-food">
-        <span class="sec-label">🍽️ 在地平價美食</span>
-        <p>策馬特主街烘焙坊、外帶簡餐或超市補給（如 Fuchs Bakery 或 Coop），控制單餐預算並留體力。</p>
-      </div>
-      <div class="section-block sec-weather">
-        <span class="sec-label">🌦️ 天氣備案</span>
-        <p>若一早雲層厚重遮住馬特洪峰，<strong>立即與 2/16 滑雪日對調</strong>，或先上冰川天堂看室內冰宮，高納葛拉特留待放晴日。</p>
-      </div>
-      <div class="section-block sec-safety">
-        <span class="sec-label">🛡️ 治安與作息提醒</span>
-        <p>高山日照約 17:00 結束，下山後先回民宿放裝備、沖澡休息，18:30 再出門用餐，保持鬆弛節奏。</p>
-      </div>
-    </article>
-
-    <!-- DAY 6: 2027/02/16 -->
-    <article id="d0216" class="day-card">
-      <div class="day-header">
-        <div class="day-date">2027/02/16（二）</div>
-        <div class="day-title">策馬特：滑雪日（日本綠～紅線程度調整）</div>
-        <div class="day-sub">核心亮點：Sunnegga 陽光露台與 Wolli 初心者雪場暖身 + 景觀藍線（5、6 號雪道）暢滑體驗。</div>
-      </div>
-
-      <div class="spots-section">
-        <div class="spots-heading">📍 當日雪場區域導覽與地圖</div>
-        <div class="spot-grid">
-          <div class="spot-card">
-            <div class="spot-img-wrap">
-              <span class="spot-badge">陽光露台 · 暖身起點</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Sunnegga_and_Matterhorn.jpg/800px-Sunnegga_and_Matterhorn.jpg" alt="Sunnegga 雪場與馬特洪峰" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="spot-body">
-              <div>
-                <h3 class="spot-title">蘇內加陽光露台 &amp; Wolli 練習區</h3>
-                <span class="spot-en">Sunnegga (2,288m) &amp; Wolli Park</span>
-                <p class="spot-desc">從鎮內搭地下穿山纜車僅需 3 分鐘即達海拔 2,288 公尺的 Sunnegga，這裡日照充足、視野毫無遮蔽地正對馬特洪峰。Wolli Park 設有魔毯與平緩坡道，最適合作為早上找回雪感的暖身區。</p>
-                <div class="spot-tip">💡 暖身 30–60 分鐘、熟悉歐洲雪質與板感後即可前往藍線滑行。</div>
-              </div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Sunnegga+Zermatt" target="_blank" rel="noopener">📍 開啟 Google Maps（Sunnegga 站）</a>
-            </div>
-          </div>
-
-          <div class="spot-card">
-            <div class="spot-img-wrap">
-              <span class="spot-badge">景觀藍線 · 舒適滑行</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Skiing_in_Zermatt.jpg/800px-Skiing_in_Zermatt.jpg" alt="策馬特藍線雪道滑行" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="spot-body">
-              <div>
-                <h3 class="spot-title">Sunnegga 5、6 號景觀藍線</h3>
-                <span class="spot-en">Blue Runs #5 &amp; #6 (Blauherd – Sunnegga)</span>
-                <p class="spot-desc">策馬特最受好評的寬闊藍線區域，雪道寬敞、坡度均勻，滑行途中馬特洪峰始終在視線前方相伴，非常適合台灣雪友「日本綠線～紅線」程度享受純粹刻滑樂趣。</p>
-                <div class="spot-tip">💡 午後建議搭地下纜車下山回村，避開傍晚雪況較硬、人潮較多的下山雪道。</div>
-              </div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Zermatt+Sunnegga+Talstation" target="_blank" rel="noopener">📍 開啟 Google Maps（山下纜車站）</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section-block sec-ski">
-        <span class="sec-label">🎿 程度與裝備建議</span>
-        <ul>
-          <li>日本綠～紅線程度在策馬特建議以<strong>藍線（如 Sunnegga 5、6 號藍線）與平緩藍線</strong>為主，不硬衝陡峭紅線或午後狀況較硬的下山回村雪道。</li>
-          <li>民宿距 Sunnegga 地下纜車站步行約 3 分鐘，可提前於 <a href="https://www.flexrent.ch/" target="_blank" rel="noopener">FLEXRENT</a> 或 <a href="https://www.bayardsport.ch/" target="_blank" rel="noopener">Bayard Sport</a> 預約 Sunnegga 纜車站對面門市，享早鳥優惠與免費過夜寄放/烘鞋。</li>
-          <li>雪票可於 <a href="https://www.matterhornparadise.ch/en" target="_blank" rel="noopener">Matterhorn Paradise</a> 確認隔天天氣後購買；上午滑 2–2.5 小時就休息吃午餐，下午視體力滑 1–2 趟即收工。</li>
-        </ul>
-      </div>
-      <div class="section-block sec-food">
-        <span class="sec-label">🍽️ 雪場平價美食</span>
-        <p><strong>Buffet &amp; Bar Sunnegga</strong>（Sunnegga 纜車站出口旁露台）：瑞士薯餅（Rösti）或熱湯配麵包約 CHF 18–25。</p>
-      </div>
-      <div class="section-block sec-weather">
-        <span class="sec-label">🌦️ 天氣備案</span>
-        <p>若遇起霧或強風雪，縮短戶外滑行時間，提早下山喝熱飲、泡澡或逛小鎮。</p>
-      </div>
-      <div class="section-block sec-safety">
-        <span class="sec-label">🛡️ 治安與作息提醒</span>
-        <p>高山日照強且寒冷，注意防曬與防寒；傍晚 16:30–17:00 下山回民宿休息，18:30 再出門吃晚餐。</p>
-      </div>
-    </article>
-
-    <!-- DAY 7: 2027/02/17 -->
-    <article id="d0217" class="day-card">
-      <div class="day-header">
-        <div class="day-date">2027/02/17（三）</div>
-        <div class="day-title">策馬特 ➔ 米蘭（Milan）</div>
-        <div class="day-sub">核心亮點：上午天氣緩衝（補看馬特洪峰或小鎮慢遊），中午南下米蘭，傍晚走訪運河區（Navigli）體驗義式餐前酒。</div>
-      </div>
-
-      <div class="spots-section">
-        <div class="spots-heading">📍 當日景點深度導覽與地圖</div>
-        <div class="spot-grid">
-          <div class="spot-card">
-            <div class="spot-img-wrap">
-              <span class="spot-badge">上午彈性亮點</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Kirchbr%C3%BCcke_Zermatt_Matterhorn.jpg/800px-Kirchbr%C3%BCcke_Zermatt_Matterhorn.jpg" alt="策馬特教堂橋看馬特洪峰" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="spot-body">
-              <div>
-                <h3 class="spot-title">策馬特教堂橋（早晨日出黃金峰）</h3>
-                <span class="spot-en">Kirchbrücke Bridge</span>
-                <p class="spot-desc">距離主街與教堂僅數步之遙的小橋，是策馬特鎮內拍攝馬特洪峰倒映與日出「黃金峰（日照金山）」的經典免費機位。若前兩日天氣未盡理想，上午亦可利用此緩衝時段再次登頂補考。</p>
-                <div class="spot-tip">💡 2 月日出約在 07:30–07:45 左右，穿暖和走出門 5 分鐘即可拍到！</div>
-              </div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Kirchbr%C3%BCcke+Zermatt" target="_blank" rel="noopener">📍 開啟 Google Maps（策馬特教堂橋）</a>
-            </div>
-          </div>
-
-          <div class="spot-card">
-            <div class="spot-img-wrap">
-              <span class="spot-badge">達文西參與設計水閘</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Naviglio_Grande_Milano_tramonto.jpg/800px-Naviglio_Grande_Milano_tramonto.jpg" alt="米蘭運河區黃昏" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="spot-body">
-              <div>
-                <h3 class="spot-title">米蘭大運河區</h3>
-                <span class="spot-en">Naviglio Grande (Navigli)</span>
-                <p class="spot-desc">昔日運送建造米蘭大教堂大理石的水道，其中水閘系統更曾由達文西參與改良設計。如今運河兩岸布滿文創小店、畫廊與餐酒館，黃昏華燈初上時水面波光粼粼，是體驗米蘭道地 Aperitivo 餐前酒文化的最佳去處。</p>
-                <div class="spot-tip">💡 建議 17:30–19:30 黃昏時段造訪最美，用餐後即搭地鐵返回飯店。</div>
-              </div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Naviglio+Grande+Milano" target="_blank" rel="noopener">📍 開啟 Google Maps（米蘭大運河）</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section-block sec-rail">
-        <span class="sec-label">🚄 鐵路與移動動線</span>
-        <ol>
-          <li><strong>分段購票最划算</strong>：先在 SBB App 買 <code>Zermatt</code> ➔ <code>Domodossola</code> 半價票（約 1 小時 45 分），再於 Trenord App 買 <code>Domodossola</code> ➔ <code>Milano Centrale</code> 的 RegioExpress（RE4）區間快車（約 1 小時 45 分）。</li>
-          <li>抵達米蘭中央車站後，步行約 3–5 分鐘至 <strong>Hotel Berna</strong>。</li>
-          <li>傍晚自中央車站搭米蘭地鐵綠線（M2）往 Abbiategrasso 方向至 <code>Porta Genova FS</code> 站（閘門可直接刷感應式信用卡/Apple Pay），步行約 3 分鐘至運河區（Navigli）。</li>
-        </ol>
-      </div>
-      <div class="section-block sec-food">
-        <span class="sec-label">🍽️ 在地平價美食</span>
-        <p><strong>運河區 Aperitivo（建議 17:30–19:00 體驗）</strong>：點一杯調酒或氣泡酒（約 €10–13），通常附贈免費起司、火腿、佛卡夏或小點心拼盤，可當作輕晚餐。</p>
-      </div>
-      <div class="section-block sec-weather">
-        <span class="sec-label">🌦️ 天氣備案</span>
-        <p>若米蘭下雨，運河區改為短暫走訪後提早搭地鐵回中央車站周邊用餐。</p>
-      </div>
-      <div class="section-block sec-safety">
-        <span class="sec-label">🛡️ 治安與作息提醒（⚠️ 重點）</span>
-        <p>米蘭中央車站周邊與運河區夜晚治安風險較高，<strong>建議 19:30–20:00 左右就搭地鐵回中央車站</strong>，回飯店走寬敞明亮大馬路，<strong>避免 22:00 以後還在外面逗留</strong>。</p>
-      </div>
-    </article>
-
-    <!-- DAY 8: 2027/02/18 -->
-    <article id="d0218" class="day-card">
-      <div class="day-header">
-        <div class="day-date">2027/02/18（四）</div>
-        <div class="day-title">米蘭市區經典漫步</div>
-        <div class="day-sub">核心亮點：米蘭主教座堂（Duomo，登頂）、埃馬努埃萊二世拱廊、斯福爾扎古堡、達文西《最後的晚餐》。</div>
-      </div>
-
-      <div class="spots-section">
-        <div class="spots-heading">📍 當日景點深度導覽與地圖</div>
-        <div class="spot-grid">
-          <div class="spot-card">
-            <div class="spot-img-wrap">
-              <span class="spot-badge">哥德式大理石奇蹟</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Milan_Cathedral_from_Piazza_del_Duomo.jpg/800px-Milan_Cathedral_from_Piazza_del_Duomo.jpg" alt="米蘭主教座堂" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="spot-body">
-              <div>
-                <h3 class="spot-title">米蘭主教座堂（含露台登頂）</h3>
-                <span class="spot-en">Duomo di Milano</span>
-                <p class="spot-desc">歷時近六個世紀完工的世界最大哥德式教堂之一，整座建築由潔白粉嫩的坎多利亞大理石雕琢而成，擁有 135 座尖塔與逾 3,400 尊雕像。搭乘電梯登上教堂屋頂露台，可近距離穿梭於石雕尖塔森林之間並俯瞰米蘭市景。</p>
-                <div class="spot-tip">💡 務必提前官網預訂「電梯登頂＋教堂」套票，早上 09:30 場次人潮最少、光線最柔和。</div>
-              </div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Duomo+di+Milano" target="_blank" rel="noopener">📍 開啟 Google Maps（米蘭大教堂）</a>
-            </div>
-          </div>
-
-          <div class="spot-card">
-            <div class="spot-img-wrap">
-              <span class="spot-badge">米蘭客廳 · 玻璃穹頂</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Galleria_Vittorio_Emanuele_II_Milano.jpg/800px-Galleria_Vittorio_Emanuele_II_Milano.jpg" alt="埃馬努埃萊二世拱廊" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="spot-body">
-              <div>
-                <h3 class="spot-title">埃馬努埃萊二世拱廊</h3>
-                <span class="spot-en">Galleria Vittorio Emanuele II</span>
-                <p class="spot-desc">緊鄰大教堂廣場、建於 1865 年的奢華十字形購物長廊，擁有壯麗的鑄鐵玻璃八角形穹頂與精緻馬賽克地磚。除了國際精品與百年咖啡館外，地板上的「都靈公牛」馬賽克更是旅客踩踏轉圈祈求好運的傳統打卡點。</p>
-                <div class="spot-tip">💡 抬頭仰望穹頂四幅代表歐、亞、非、美四大洲的半月形壁畫細節極美。</div>
-              </div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Galleria+Vittorio+Emanuele+II+Milano" target="_blank" rel="noopener">📍 開啟 Google Maps（二世拱廊）</a>
-            </div>
-          </div>
-
-          <div class="spot-card">
-            <div class="spot-img-wrap">
-              <span class="spot-badge">文藝復興宮廷城堡</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Castello_Sforzesco_-_Milano.jpg/800px-Castello_Sforzesco_-_Milano.jpg" alt="斯福爾扎古堡" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="spot-body">
-              <div>
-                <h3 class="spot-title">斯福爾扎古堡 &amp; 森皮奧內公園</h3>
-                <span class="spot-en">Castello Sforzesco &amp; Parco Sempione</span>
-                <p class="spot-desc">15 世紀由米蘭公爵斯福爾扎家族重建的紅磚巨型堡壘，達文西亦曾受邀參與內部裝飾設計。古堡中庭免費開放散步，內部博物館更珍藏米開朗基羅生前最後一件未完成雕塑《隆達尼尼的聖殤像》。</p>
-                <div class="spot-tip">💡 穿越古堡中庭即可直通後方的森皮奧內公園與和平門。</div>
-              </div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Castello+Sforzesco+Milano" target="_blank" rel="noopener">📍 開啟 Google Maps（斯福爾扎古堡）</a>
-            </div>
-          </div>
-
-          <div class="spot-card">
-            <div class="spot-img-wrap">
-              <span class="spot-badge">世界遺產 · 藝術巔峰</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/%C3%9Altima_Cena_-_Da_Vinci_5.jpg/800px-%C3%9Altima_Cena_-_Da_Vinci_5.jpg" alt="達文西最後的晚餐" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="spot-body">
-              <div>
-                <h3 class="spot-title">達文西《最後的晚餐》（恩寵聖母教堂）</h3>
-                <span class="spot-en">Cenacolo Vinciano · Santa Maria delle Grazie</span>
-                <p class="spot-desc">李奧納多·達文西於 1495–1498 年繪於恩寵聖母教堂修道院食堂牆面的曠世鉅作，精準捕捉耶穌宣告「你們當中有一人要出賣我」瞬間十二門徒的戲劇性神態。為保護壁畫，每次僅開放約 30 名觀眾入場參觀 15 分鐘。</p>
-                <div class="spot-tip">💡 務必攜帶護照核對實名制門票，並提前 30 分鐘至右側售票處換票。</div>
-              </div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Museo+del+Cenacolo+Vinciano+Milano" target="_blank" rel="noopener">📍 開啟 Google Maps（最後的晚餐）</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section-block sec-rail">
-        <span class="sec-label">🚄 鐵路與移動動線</span>
-        <ol>
-          <li>自中央車站搭地鐵黃線（M3）至 <code>Duomo</code> 站（刷感應式信用卡進站），建議預約上午（如 09:30）登頂與教堂門票，隨後逛二世拱廊。</li>
-          <li>步行約 12 分鐘至斯福爾扎古堡中庭與森皮奧內公園散步。</li>
-          <li>步行約 15 分鐘至恩寵聖母教堂參觀《最後的晚餐》（需提前於 <a href="https://cenacolovinciano.vivaticket.it/" target="_blank" rel="noopener">最後的晚餐官方售票網站</a> 預約時段，並提前 30 分鐘到場）。</li>
-        </ol>
-      </div>
-      <div class="section-block sec-food">
-        <span class="sec-label">🍽️ 在地平價美食</span>
-        <ul>
-          <li><strong>Luini Panzerotti</strong>：大教堂旁炸起司番茄餡餅，一顆約 €3–3.5。</li>
-          <li><strong>Spontini</strong>：米蘭厚片披薩，一片瑪格麗特約 €6–7。</li>
-          <li><strong>Osteria da Fortunata（布雷拉區）</strong>：手工現桿寬麵配慢燉肉醬/牛尾，約 €16–20。</li>
-        </ul>
-      </div>
-      <div class="section-block sec-weather">
-        <span class="sec-label">🌦️ 天氣備案</span>
-        <p>遇大雨取消戶外公園散步，改逛二世拱廊 / La Rinascente 百貨，或搭地鐵前往布雷拉美術館室內參觀。</p>
-      </div>
-      <div class="section-block sec-safety">
-        <span class="sec-label">🛡️ 治安與作息提醒</span>
-        <p>Duomo 廣場、拱廊與地鐵車廂為扒手熱點，包包放胸前、地鐵關門前勿將物品靠近車門；<strong>建議 18:00 左右回到中央車站附近吃晚餐並整理行李</strong>，晚上不晚歸。</p>
-      </div>
-    </article>
-
-    <!-- DAY 9: 2027/02/19 -->
-    <article id="d0219" class="day-card">
-      <div class="day-header">
-        <div class="day-date">2027/02/19（五）</div>
-        <div class="day-title">米蘭中央車站 ➔ 馬爾彭薩機場（MXP）返台</div>
-        <div class="day-sub">從容退房、搭機場快線前往機場辦理退稅與登機，滿載雪山與古城回憶平安返台。</div>
-      </div>
-
-      <div class="spots-section">
-        <div class="spots-heading">📍 當日關鍵節點與地圖</div>
-        <div class="spot-grid">
-          <div class="spot-card">
-            <div class="spot-img-wrap">
-              <span class="spot-badge">出發樞紐</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Milano_Centrale_-_Facciata.jpg/800px-Milano_Centrale_-_Facciata.jpg" alt="米蘭中央車站" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="spot-body">
-              <div>
-                <h3 class="spot-title">米蘭中央車站</h3>
-                <span class="spot-en">Stazione di Milano Centrale</span>
-                <p class="spot-desc">融合新藝術風格與宏偉石柱拱頂的歐洲建築地標。Malpensa Express 機場快線通常停靠於最左側的 1 號或 2 號月台，進入車站大廳後直接往最左側月台走即可。</p>
-                <div class="spot-tip">💡 距離 Hotel Berna 步行僅約 4 分鐘，清晨出發請結伴同行。</div>
-              </div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Milano+Centrale+Railway+Station" target="_blank" rel="noopener">📍 開啟 Google Maps（米蘭中央車站）</a>
-            </div>
-          </div>
-
-          <div class="spot-card">
-            <div class="spot-img-wrap">
-              <span class="spot-badge">退稅與返台</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Milan_Malpensa_Airport_Terminal_1.jpg/800px-Milan_Malpensa_Airport_Terminal_1.jpg" alt="米蘭馬爾彭薩機場" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="spot-body">
-              <div>
-                <h3 class="spot-title">米蘭馬爾彭薩機場（T1 航廈）</h3>
-                <span class="spot-en">Aeroporto di Milano-Malpensa (MXP)</span>
-                <p class="spot-desc">搭乘機場快線直達 T1 地下車站後搭電梯上樓至出境大廳。若有在義大利或歐盟購物，請先持護照、電子機票與退稅單前往海關櫃台（Dogana）完成驗證，再前往 Global Blue / Planet 退稅櫃台領取退稅。</p>
-                <div class="spot-tip">💡 義大利境內購買的 Global Blue 退稅單若無異常，多數可直接於自助機台掃描完成驗證。</div>
-              </div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Milan+Malpensa+Airport+Terminal+1" target="_blank" rel="noopener">📍 開啟 Google Maps（馬爾彭薩機場 T1）</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section-block sec-rail">
-        <span class="sec-label">🚄 鐵路與移動動線</span>
-        <ol>
-          <li>於 Trenord App 或車站售票機購買 <code>Milano Centrale</code> ➔ <code>Malpensa Aeroporto</code>（T1 或 T2）的 <strong>Malpensa Express</strong> 車票（單程約 €13）。</li>
-          <li>自 Hotel Berna 步行約 4 分鐘進中央車站，依看板前往 <code>Malpensa Express</code> 月台（通常在 1 號或 2 號月台），車程約 51 分鐘。</li>
-          <li>07:50 抵達機場後，先至海關辦理退稅蓋章與退稅櫃台手續，再辦理航空托運。</li>
-        </ol>
-      </div>
-      <div class="section-block sec-food">
-        <span class="sec-label">🍽️ 在地平價美食</span>
-        <p>建議前一晚在中央車站附近買好隔天早餐麵包或咖啡，或於機場航廈內快速用餐。</p>
-      </div>
-      <div class="section-block sec-weather">
-        <span class="sec-label">🌦️ 天氣備案</span>
-        <p>冬季早班機前留意天氣與鐵路動態，預留充足緩衝時間前往車站。</p>
-      </div>
-      <div class="section-block sec-safety">
-        <span class="sec-label">🛡️ 治安與作息提醒</span>
-        <p>清晨（06:30–07:00）出發前往車站時兩人結伴走大路，護照、退稅單據、錢包與機票隨身攜帶不離身。</p>
-      </div>
-    </article>
-
-    <section id="links" class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>類別</th>
-            <th>網站名稱</th>
-            <th>連結</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>義大利鐵路</td>
-            <td>Trenord 官網</td>
-            <td><a href="https://www.trenord.it/" target="_blank" rel="noopener">https://www.trenord.it/</a></td>
-          </tr>
-          <tr>
-            <td>義大利鐵路</td>
-            <td>Trenitalia 官網</td>
-            <td><a href="https://www.trenitalia.com/" target="_blank" rel="noopener">https://www.trenitalia.com/</a></td>
-          </tr>
-          <tr>
-            <td>瑞士鐵路</td>
-            <td>SBB 瑞士國鐵官網</td>
-            <td><a href="https://www.sbb.ch/en" target="_blank" rel="noopener">https://www.sbb.ch/en</a></td>
-          </tr>
-          <tr>
-            <td>策馬特登山火車</td>
-            <td>Gornergrat Bahn</td>
-            <td><a href="https://www.gornergrat.ch/" target="_blank" rel="noopener">https://www.gornergrat.ch/</a></td>
-          </tr>
-          <tr>
-            <td>策馬特雪場與纜車</td>
-            <td>Matterhorn Paradise</td>
-            <td><a href="https://www.matterhornparadise.ch/en" target="_blank" rel="noopener">https://www.matterhornparadise.ch/en</a></td>
-          </tr>
-          <tr>
-            <td>雪具租借</td>
-            <td>FLEXRENT</td>
-            <td><a href="https://www.flexrent.ch/" target="_blank" rel="noopener">https://www.flexrent.ch/</a></td>
-          </tr>
-          <tr>
-            <td>雪具租借</td>
-            <td>Bayard Sport</td>
-            <td><a href="https://www.bayardsport.ch/" target="_blank" rel="noopener">https://www.bayardsport.ch/</a></td>
-          </tr>
-          <tr>
-            <td>米蘭景點預約</td>
-            <td>《最後的晚餐》官方售票</td>
-            <td><a href="https://cenacolovinciano.vivaticket.it/" target="_blank" rel="noopener">https://cenacolovinciano.vivaticket.it/</a></td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <p class="footer-note">2027 義瑞冬季鐵道慢旅完整景點導覽版｜祝兩位旅途順心、雪況美好、平安愉快</p>
-  </div>
-</body>
+    </body>
 </html>
